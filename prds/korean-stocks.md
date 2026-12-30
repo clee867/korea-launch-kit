@@ -211,16 +211,17 @@ Nextrade to an omnibus account, so I would ask before the contract is signed.
 
 ## What I do not know yet
 
-This plan stands on two assumptions about demand. Neither is proven, so I would test both before the build starts.
+Alpaca already plans to add Korean stocks, so the question is not whether to do it. Two things are still open: how much
+clients will trade, and which partners should go first.
 
-| I assume | What I found | How to check |
+| Open question | What I found | How to find out |
 |---|---|---|
-| Foreign investors want to buy Korean stocks now | **For:** clients of Interactive Brokers traded about 60 trillion KRW in the first six and a half months, and Samsung Securities says that they kept buying while foreign investors as a whole sold. **Against:** from January to November 2026, foreign investors as a whole sold about 260 trillion KRW (about $195 billion) more Korean stock than they bought | Ask five partners how many of their clients asked for Korean stocks in the last 90 days |
-| Alpaca's partners want it soon | Nothing public | Ask the same five partners whether they would switch it on, and what would stop them |
+| How much will clients trade? | **Good signs:** clients of Interactive Brokers traded about 60 trillion KRW in the first six and a half months, and Samsung Securities says that they kept buying while foreign investors as a whole sold. **Bad sign:** from January to November 2026, foreign investors as a whole sold about 260 trillion KRW (about $195 billion) more Korean stock than they bought | Ask partners how many of their clients asked for Korean stocks in the last 90 days |
+| Which partner should go first, and what does it need? | Nothing public | Ask the partners that are interested what they need on the first day, and what would stop them |
 
-**The answers would set the pace.** If at least three of the five would switch Korea on within six months, I would start the
-build. If fewer would, I would move it back and keep the talks with the Korean brokers going. The number three is my
-suggestion. It is enough to show that the first partner is not an exception.
+**I would ask while the build is under way.** The answers would change the order of the work, and not the decision to do it.
+The partner that is ready first would join the pilot. If many partners need the same thing, such as parts of a share, I
+would move it up.
 
 ## How to tell if it works
 

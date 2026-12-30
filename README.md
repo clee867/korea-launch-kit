@@ -17,8 +17,8 @@ the coming months. I am a Stanford MBA student with more than eight years of exp
   account](prds/korean-stocks.md#one-account-shared-trouble).
 - **What it could earn:** from $160,000 to $3.2 million a year in trading fees, if Alpaca's clients trade 1% to 10% as much
   as those of Interactive Brokers. This is a [rough estimate](prds/korean-stocks.md#what-it-could-earn) from public numbers.
-- **What I do not know:** whether partners want Korea now. I would [ask five of
-  them](prds/korean-stocks.md#what-i-do-not-know-yet) before the build starts.
+- **What I do not know:** which partners should go first, and how much their clients would trade. I would [ask
+  them](prds/korean-stocks.md#what-i-do-not-know-yet) while the build is under way.
 
 The [full plan](prds/korean-stocks.md) takes about 15 minutes to read.
 
