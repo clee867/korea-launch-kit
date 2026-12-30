@@ -72,7 +72,7 @@ could buy such an option as protection against a fall in the market.
 | Alpaca already has | Korea adds | How I would deal with it |
 |---|---|---|
 | Options on US indexes, which pay out in cash and are switched on account by account | US regulators allow Korean options only for large institutions | Block US persons account by account |
-| A level of approval that lets a client buy options but not sell them | Sellers have to keep a deposit, called margin, which is calculated for each client | Start with buying only. A buyer pays once, and no margin has to be collected |
+| Levels of approval for options. At Level 2, a client can buy calls and puts | Sellers have to keep a deposit, called margin, which is calculated for each client | Start with buying only. A buyer pays once, and no margin has to be collected. This needs its own setting, because Level 2 also allows some kinds of selling |
 | Trading of index options during US hours only | A night session from 18:00 to 06:00 in Seoul | Treat the night as a main session, because it is daytime in London and Dubai |
 
 **The riskiest assumption is demand.** I found no proof that ordinary investors outside Korea want these options, so I would
@@ -81,15 +81,15 @@ test it before building. The details are in the [options PRD](../prds/kospi-200-
 ## 3. Koreans trade US stocks
 
 Korean investors held about $197 billion of US stocks in September 2026. Their Korean brokers pass the orders to US brokers.
-In October 2025, one of those US brokers failed, and at least five Korean firms lost orders at the same moment. Since then,
-Korean brokers need a second US broker that really works when the first one does not.
+In October 2025, one of those US brokers had an outage, and at least five Korean firms could not process some of their
+orders at the same moment. Since then, Korean brokers need a second US broker that really works when the first one does not.
 
 The newest agreement belongs here. Alpaca and Dunamu will explore the trading and clearing of US stocks for Koreans. The
 announcement does not say which Korean broker would take part, so I plan with Daishin first.
 
 | Alpaca already has | Korea adds | How I would deal with it |
 |---|---|---|
-| Trading in the US for other brokers, with delivery of the shares against payment | The shares have to go to a custodian that Korea's depository chooses | Sell only the execution of orders, and not the full platform |
+| Trading in the US for other brokers, and an account for institutions in which shares are delivered against payment (DVP) | The shares have to go to a custodian that Korea's depository chooses | Sell only the execution of orders, and not the full platform |
 | Trading around the clock on weekdays, with five US exchanges now open at night | Korean brokers must use at least two routes, and the regulator checks how they share out their orders | Show where each order was filled, so that the broker can prove that its routes are separate |
 | A message for every US trade that is cancelled or corrected | In August 2024, about 630 billion KRW (about $470 million) of Korean orders were cancelled in one day | Reverse many trades at once, before the US market opens |
 

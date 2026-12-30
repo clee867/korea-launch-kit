@@ -67,7 +67,7 @@ with the day, so there is no good-till-cancelled order.
 
 ## 4. When trading stops, and why
 
-Korea interrupts trading more often than the US does. There are three kinds of stop, from the shortest to the widest:
+Korea interrupts trading often. There are three kinds of stop, from the shortest to the widest:
 
 | What stops | Why | What happens to orders | Closest match in the US |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Clients who see their order wait will ask why, so an app needs to know which kin
 You may also read about a "sidecar." It does not stop trading. It only holds program trades, such as an order for 15 or
 more KOSPI stocks at once, for five minutes. Orders for a single stock go through as usual.
 
-**Auctions are also more common.** In an auction, orders are collected for some time and then all fill at one price.
+**Auctions are part of every trading day.** In an auction, orders are collected for some time and then all fill at one price.
 Korea uses one at the open, at the close, and when trading starts again after a stop. Times are in Seoul:
 
 | Auction | Orders are collected | They fill together at |
@@ -126,7 +126,7 @@ few rules apply only to them.
 - **Some companies have a cap on foreign ownership.** Korean law sets it for industries such as power, telecoms and
   airlines. For example, all foreigners together may own up to 49% of the phone company KT. When a cap is full,
   foreigners can buy only after other foreigners sell.
-- **One company also has a limit for each investor.** At KEPCO, the national power company, one investor may own up to 3%.
+- **A few companies also have a limit for each investor.** At KEPCO, the national power company, one investor may own up to 3%.
   A Korean broker cannot check this for each person inside an omnibus account, so it has to reject every buy of such a
   stock from that account.
 - **An omnibus account has its own limits.** It does not allow short sales, and pension funds and similar investors may not

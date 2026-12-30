@@ -68,7 +68,7 @@ rules that most often break an order.
 | Rule | US | Hong Kong | Korea |
 |---|---|---|---|
 | Smallest number of shares | Less than one share is possible | Differs by stock. Alpaca sends the number as `lot_size` | 1 share |
-| Price step | One cent for most stocks. Alpaca's guide says how many decimals a price may have | Differs by price. **Alpaca's guide does not mention it** | Differs by price |
+| Price step | One cent for a price of $1 or more. Alpaca's guide says how many decimals a price may have | Differs by price. **Alpaca's guide does not mention it** | Differs by price |
 | How far a price can move in a day | No fixed limit. A price band follows the last five minutes of trading | No fixed limit | 30% up or down from a starting point that is set every morning |
 | Limits on foreign ownership | Not in Alpaca's guide | Not in Alpaca's guide | On some stocks |
 
@@ -109,7 +109,8 @@ This works well enough in the US, where a price step is almost always one cent. 
 - **A price far from the market is accepted.** An order for Samsung Electronics that far from the market would be outside the
   day's range, and KRX would reject it.
 
-The account has no stocks from outside the US, so I could not see how Alpaca answers a wrong order for Hong Kong.
+This was a paper account, so a real account may answer differently. It also has no stocks from outside the US, so I could
+not see how Alpaca answers a wrong order for Hong Kong.
 
 ## Would it be used again in the next market?
 

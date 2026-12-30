@@ -43,12 +43,14 @@ options](kospi-200-options.md).*
 - **A Korean rule changed in January 2026.** Until then, a foreign firm could open an omnibus account only if it was a
   subsidiary or a major shareholder of a Korean financial firm. Now any foreign securities firm can open one, so Alpaca
   can too.
-- **Rivals have started, and their clients trade a lot.** Interactive Brokers went live with Samsung Securities in May
+- **Other global brokers have started, and their clients trade a lot.** Interactive Brokers went live with Samsung Securities in May
   2026. Futu followed in July and Webull in November. By mid-November, clients of Interactive Brokers had traded about
   60 trillion KRW (about $45 billion) through Samsung's omnibus account.
-- **It gives partners a reason to stay.** Those rivals serve their own clients. Alpaca can reach more than 300 partners
-  in over 60 countries, and a partner that gets US, European and Asian stocks through one connection has less reason to
-  add a second provider. This last point is my own reading, not a statement by Alpaca.
+- **It gives partners a reason to stay.** These brokers offer Korea to their own clients. Alpaca can reach more than 300
+  partners in over 60 countries, and a partner that gets US, European and Asian stocks through one connection has less
+  reason to add a second provider. Webull shows that a firm may not wait: its logo is on Alpaca's [Broker API
+  page](https://alpaca.markets/broker-api), and it signed with a Korean broker itself. This is my own reading, not a
+  statement by Alpaca.
 
 ## What it could earn
 
@@ -96,7 +98,7 @@ The first choice is how to reach the exchange.
 | Way to reach KRX | For | Against | Choice |
 |---|---|---|---|
 | Become a member of KRX | Full control | Needs a Korean licence, at least 10 billion KRW (about $7.5 million) of capital, and its own staff and systems | No |
-| Go through another global broker that already offers Korea | Little to set up | A rival would see the orders and set the price | No |
+| Go through another global broker that already offers Korea | Little to set up | That broker would see the orders and set the price | No |
 | **Go through a Korean broker, with one omnibus account** | No Korean licence is needed. The Korean broker checks the one that Alpaca holds at home, such as its record at FINRA | Alpaca depends on the Korean broker's systems | **Yes** |
 
 The Korean broker provides the account, but partners need more than that. I would build the parts that only Alpaca can
@@ -105,7 +107,7 @@ do well, and buy the rest.
 | Part | What it does | Build or buy |
 |---|---|---|
 | Order rules and trading stops | Tells a partner's app which orders work for a stock, and checks every order that still arrives | **Build.** Every partner needs it. See the [order rules PRD](order-rules.md), with working code |
-| Reports on clients' trades | Compares Alpaca's records with the Korean broker's every day, then drafts the quarterly report | **Build.** Only Alpaca knows the clients. See the [client reports PRD](client-reports.md), with working code |
+| Reports on clients' trades | Compares Alpaca's records with the Korean broker's every day, then drafts the quarterly report | **Build.** The records of all partners' clients come together only at Alpaca. See the [client reports PRD](client-reports.md), with working code |
 | Balances in won | Shows partners how much a client can spend on Korean stocks | **Build.** Alpaca already does this for its other global stocks, in euros, pounds, Hong Kong dollars and riyals. Its guide does not list won yet |
 | Account and money | Holds the shares, changes dollars into won and settles the trades | **Buy** from the Korean broker and a custodian bank |
 | Prices | Lets partners show KRX prices | **Buy.** This needs a licence for KRX's data |

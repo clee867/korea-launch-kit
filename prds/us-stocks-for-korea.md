@@ -14,7 +14,8 @@ The other documents here are about foreigners who trade Korean stocks. This one 
 investors own a lot of US stocks, about $197 billion in September 2026. They trade through a Korean broker, and that broker
 passes the orders to a US broker, because it usually has no direct access to US exchanges.
 
-This chain broke in October 2025, when one US broker failed and at least five Korean brokers lost orders at the same moment.
+This chain broke in October 2025. One US broker had an outage, and at least five Korean brokers could not process some of
+their orders at the same moment.
 Since then, Korea's financial regulator has pushed Korean brokers to spread their orders over more than one US broker. That
 is an opening for Alpaca.
 
@@ -30,21 +31,21 @@ was filled. Today, its partners cannot see that in full.
 ## The night it went wrong
 
 On October 8, 2025, the US market had just opened. It was late evening in Korea, when many investors there trade US
-stocks. Then DriveWealth, a US broker that serves many foreign firms, failed. At least five Korean brokers, Daishin
-among them, lost orders at the same moment. Some of their clients could not even cancel.
+stocks. Then DriveWealth, a US broker that serves many foreign firms, had an outage. At least five Korean brokers, Daishin
+among them, could not process some of their orders at the same moment. Some clients could not even cancel.
 
 The firms that also worked with another US broker moved their orders there within about ten minutes. So having a backup
 helped.
 
 But a backup on paper is not enough. In August 2026, the Financial Supervisory Service (FSS), the Korean regulator that
 inspects brokers, found a firm that had several US brokers and still sent about 99% of its orders to one of them. If
-that one had failed, almost nothing would have been left.
+that one had gone down, almost nothing would have been left.
 
 ## Why now
 
-- **The regulator is asking for it.** In the same month, the FSS told Korean brokers to judge their US brokers on
-  stability, finances and the ability to keep working in a crisis, and to use the results when they decide how to share out
-  orders.
+- **The regulator is asking for it.** In June 2026, the FSS told Korean brokers to judge their US brokers on the stability
+  of their systems, their finances and their ability to keep working in a crisis. In August, it suggested using the results
+  to decide how to share out orders.
 - **US exchanges now trade during the Korean day.** On December 6, 2026, Nasdaq, NYSE Arca and three other exchanges started
   overnight trading. In winter, those hours are 11:00 to 18:00 in Seoul. Before that, only alternative trading systems
   (ATSs), which are private trading venues, were open at that time.
@@ -101,7 +102,7 @@ has to help reverse them.
 | Option | For | Against | Choice |
 |---|---|---|---|
 | **A. The full platform,** where each Korean client has an account at Alpaca | Alpaca earns the most from each client | The shares would sit at Alpaca, but the Korean rule sends them to KSD's custodian | No |
-| **B. Execution only.** Alpaca fills the orders, then delivers the shares to KSD's custodian against payment | It fits the Korean rule. Alpaca says that it already supports this kind of settlement | Alpaca earns less, and the Korean broker can replace it easily | **Yes** |
+| **B. Execution only.** Alpaca fills the orders, then delivers the shares to KSD's custodian against payment | It fits the Korean rule. Alpaca already has an account for institutions that settles this way, called DVP | Alpaca earns less, and the Korean broker can replace it easily | **Yes** |
 | **C. Only the Korean daytime** | It is small to build, and the new overnight hours are a fresh reason to talk | The failure of October 2025 happened during regular US hours, so this solves only half of the problem | No |
 
 ## Requirements

@@ -70,7 +70,7 @@ handle each difference.
 
 | Topic | US index options on Alpaca | KOSPI 200 options | Proposal |
 |---|---|---|---|
-| Who may trade | Any account that Alpaca approved for options | Not ordinary US investors. US regulators allow KRX options only for large institutions, and KRX may not give US persons direct electronic access | Block US persons account by account. Blocking US partners is not enough, because a US person can be a client of a partner abroad |
+| Who may trade | Any account that has options approval and that Alpaca switched on for index options | Not ordinary US investors. US regulators allow KRX options only for large institutions, and KRX may not give US persons direct electronic access | Block US persons account by account. Blocking US partners is not enough, because a US person can be a client of a partner abroad |
 | Contract size | One index point is worth $100 | One index point is worth 250,000 KRW (about $187). A smaller contract, called the mini, is worth 50,000 KRW (about $37) | Offer both, and show the mini first |
 | Trading hours | Regular hours only | 08:45 to 15:45, and again from 18:00 to 06:00 at night | Offer both sessions from the first day |
 | Trade date | The day of the trade | A trade at night counts as a trade of the next trading day | Show both the clock time and the official trade date |

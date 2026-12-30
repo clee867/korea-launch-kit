@@ -11,7 +11,8 @@ the coming months. I am a Stanford MBA student with more than eight years of exp
 - **Where to start:** one partner, large stocks, limit orders for the day, and regular hours only. Webull needed nine months
   from its agreement to its launch. The same pace would mean around April 2027.
 - **What to build:** the [order rules](prds/order-rules.md) and the [reports on clients' trades](prds/client-reports.md).
-  Every partner needs the first, and only Alpaca knows the clients for the second. Custody and prices can be bought.
+  Every partner needs the first. The second needs the records of every partner's clients, and these come together only at
+  Alpaca. Custody and prices can be bought.
 - **What is easy to miss:** the account is shared, and so is the trouble. As I read the Korean rules, one client who does not
   pay for a trade, or whose algorithm goes wrong, can slow or stop [everyone else in the
   account](prds/korean-stocks.md#one-account-shared-trouble).
@@ -140,7 +141,11 @@ OPEN ITEM  2026-12-16 000660:XKRX buy: clients 5, omnibus 8
 REPORT ON HOLD  Fix the open items first.
 ```
 
-The open item comes from two files. For December 16, the [client
+Such a gap can appear because two companies write down the same trade. For example, the Korean broker fills an order for 3
+shares, but the confirmation never reaches Alpaca. The shares are then in the account, and no client is listed as their
+owner.
+
+You can see this in the sample files. For December 16, the [client
 records](data/2026-q4-first-run/client_trades.csv) show a buy of 5 shares of SK hynix (`T-1204`), and the [trades in the
 shared account](data/2026-q4-first-run/omnibus_trades.csv) show 8 (`K-007`). The [corrected client
 records](data/2026-q4-corrected/client_trades.csv) add the missing trade of 3 shares (`T-1205`), and then the report comes
