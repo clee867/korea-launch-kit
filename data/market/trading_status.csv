@@ -1,0 +1,8 @@
+target,kind,start,end,reason,reason_code
+999920:XKOS,HALT,2026-12-28T10:12:00+09:00,2026-12-28T10:42:00+09:00,merger decision filed at 10:12,DISCLOSURE
+999960:XKOS,CALL_AUCTION,2026-12-28T13:05:00+09:00,2026-12-28T13:07:00+09:00,Volatility interruption,
+999930:XKRX,CALL_AUCTION,2026-12-28T09:00:00+09:00,2026-12-28T15:30:00+09:00,30-minute auctions for a thinly traded stock,
+999980:XKRX,CALL_AUCTION,2026-12-28T09:00:00+09:00,2026-12-28T15:30:00+09:00,30-minute auctions before delisting,
+999990:XKRX,HALT,2026-11-16T09:00:00+09:00,,substantive review of listing eligibility,DELISTING_REVIEW
+XKRX,HALT,2026-12-29T11:00:00+09:00,2026-12-29T11:20:00+09:00,sample circuit breaker at level 1,MARKET_WIDE
+XKRX,CALL_AUCTION,2026-12-29T11:20:00+09:00,2026-12-29T11:30:00+09:00,Reopening after a sample circuit breaker,
