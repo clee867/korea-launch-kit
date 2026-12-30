@@ -75,6 +75,12 @@ could buy such an option as protection against a fall in the market.
 | Levels of approval for options. At Level 2, a client can buy calls and puts | Sellers have to keep a deposit, called margin, which is calculated for each client | Start with buying only. A buyer pays once, and no margin has to be collected. This needs its own setting, because Level 2 also allows some kinds of selling |
 | Trading of index options during US hours only | A night session from 18:00 to 06:00 in Seoul | Treat the night as a main session, because it is daytime in London and Dubai |
 
+**US access can change, so it should be a setting.** Since July 22, 2026, ordinary US investors may no longer trade futures
+on the KOSPI 200 either. Only large institutions may. US law allows such futures for everyone only while no company makes up
+more than 30% of the index, and the five largest together no more than 60%. In June 2026, the five largest made up about 66%
+of the KOSPI 200. The same thing happened in February 2024, and access came back a year later. So Alpaca should be able to
+switch US access on and off without new code.
+
 **The riskiest assumption is demand.** I found no proof that ordinary investors outside Korea want these options, so I would
 test it before building. The details are in the [options PRD](../prds/kospi-200-options.md).
 
@@ -110,10 +116,6 @@ Some parts are needed in more than one business. It is cheaper to design them fo
 
 ## What I have not confirmed
 
-- **Whether US investors may trade futures on the KOSPI 200.** The US derivatives regulator, the CFTC, allowed it in a
-  letter that ended on February 6, 2026 at the latest, and I did not find what replaced it. The answer has changed before,
-  because it depends on how much of the index a few very large companies make up. So US access should be a setting that
-  Alpaca can switch, and not a fixed part of the code.
 - **Whether Alpaca can handle won in its local currency service.** Its support page lists 16 currencies, and won is not one
   of them, but the page may be old.
 - **How Alpaca settles US stocks for SBI Securities in Japan.** It is the closest example of business 3, but the

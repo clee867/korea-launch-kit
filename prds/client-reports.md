@@ -68,7 +68,7 @@ Korean broker recorded.
 
 ## Who should build the report
 
-For stocks from outside the US, Alpaca reaches clients through partners. So three kinds of company could build this report.
+For stocks listed outside the US, Alpaca reaches clients through partners. So three kinds of company could build this report.
 
 | Option | What would happen |
 |---|---|

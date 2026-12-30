@@ -27,8 +27,12 @@ Kong, can be used again. Three parts need new work, because Korea differs from t
 3. **Reports on clients' trades.** The Korean broker sees one account and not the people behind it. So after every
    quarter, Alpaca has to report what each client bought and sold. This has to work before the first trade.
 
-**I suggest a small start:** one partner, large stocks, limit orders that last one day, and regular trading hours only.
-Everything else brings extra Korean rules, so it can follow once the basics work.
+**I suggest a small start:** one partner, limit orders that last one day, and regular trading hours only. Everything else
+brings extra Korean rules, so it can follow once the basics work.
+
+**The choice of stocks can be wide from the first day.** Interactive Brokers and Futu each opened with more than 2,700
+Korean securities, which is about the whole market. The order rules here already cover stocks with a warning or a limit on
+foreign owners, so small companies do not have to wait.
 
 *This plan covers one of the three businesses in the [Korea plan](../docs/KOREA_PLAN.md). The other two have their own
 documents: [Korean investors who trade US stocks](us-stocks-for-korea.md) and [foreign investors who trade Korean index
@@ -66,9 +70,10 @@ reasons:
   and other brokers. In 2021, the last year for which [I found numbers](../docs/RULES.md#foreign-investors-in-korea),
   individuals had 64% of the accounts there but only 37% of the money. Alpaca has large clients too, but many of its
   partners are investing apps for individuals, who usually trade smaller amounts.
-- **Alpaca offers stocks from outside the US through partners.** Interactive Brokers can offer Korea to all its clients at
-  once. At Alpaca, each partner has to switch Korea on first. Alpaca also has clients of its own, who trade US stocks
-  through its Trading API. I found no stocks from outside the US for them yet, so I do not count them here.
+- **Alpaca offers stocks listed outside the US through partners.** Interactive Brokers can offer Korea to all its clients
+  at once. At Alpaca, each partner has to switch Korea on first. Alpaca also has clients of its own, who use its Trading
+  API. They can trade stocks listed in the US, including foreign companies such as SK hynix on Nasdaq. But Alpaca
+  announced its German, London and Hong Kong stocks for partners, and not for them. So I do not count them here.
 
 The kind of client could change the result a lot, because a few trading firms can trade more than thousands of app
 users. So the first number I would ask for inside Alpaca is how much each kind of client trades today.

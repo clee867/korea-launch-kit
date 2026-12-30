@@ -8,8 +8,8 @@ the coming months. I am a Stanford MBA student with more than eight years of exp
 
 - **How to get in:** through a Korean broker, with one omnibus account. That is one account in Alpaca's name that all foreign
   clients share. Alpaca needs no Korean licence, and clients stay in the app they already use.
-- **Where to start:** one partner, large stocks, limit orders for the day, and regular hours only. Webull needed nine months
-  from its agreement to its launch. The same pace would mean around April 2027.
+- **Where to start:** one partner, limit orders for the day, and regular hours only, but with small companies as well as
+  large ones. Webull needed nine months from its agreement to its launch. The same pace would mean around April 2027.
 - **What to build:** the [order rules](prds/order-rules.md) and the [reports on clients' trades](prds/client-reports.md).
   Every partner needs the first. The second needs the records of every partner's clients, and these come together only at
   Alpaca. Custody and prices can be bought.
@@ -42,7 +42,7 @@ A PRD, a product requirements document, says what to build, for whom and why.
 offers only valid prices and sizes. Third, the same screen when the whole market stops, with the reason and the
 time when orders open again.](docs/img/order-screens.png)
 
-*Alpaca offers stocks from outside the US through other brokers and apps, called partners, and each partner designs its own
+*Alpaca offers stocks listed outside the US through other brokers and apps, called partners, and each partner designs its own
 screen. So the first panel is what this project adds. The other two are a sketch of what a partner could build with it.*
 
 ## Try it
@@ -212,7 +212,7 @@ Tests: `pip install -e ".[dev]" && pytest`
   report also still needs official codes for each client's country and investor type.
 - **My proposals, not Alpaca features:** `risk_confirmed`, and the answer that carries the price range, the price steps
   and the limits for buying and selling. Alpaca already says whether a stock can be bought in parts (`fractionable`), and for
-  stocks outside the US also the smallest number of shares (`lot_size`). It sends a price step only for crypto.
+  stocks listed outside the US also the smallest number of shares (`lot_size`). It sends a price step only for crypto.
 
 ## Data
 

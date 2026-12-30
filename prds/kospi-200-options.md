@@ -86,7 +86,7 @@ $930) in the standard contract. The same option costs 250,000 KRW (about $190) i
 
 | Option | For | Against | Choice |
 |---|---|---|---|
-| **A. Start with futures** | They are the most traded product at night | A client can lose more than the deposit. Alpaca would have to ask for more money at once, even if it is 03:00 where the client lives. The US rules for these futures are also unclear at the moment | No |
+| **A. Start with futures** | They are the most traded product at night | A client can lose more than the deposit. Alpaca would have to ask for more money at once, even if it is 03:00 where the client lives. Since July 22, 2026, ordinary US investors also may not trade these futures | No |
 | **B. Buying and selling options** | This is what professional traders want | Sellers need margin every day. KRX calculates it for each client, so Alpaca would have to collect it from each client, in every time zone | Later |
 | **C. Buying options only** | The client knows the largest possible loss before the order, and nobody has to collect margin | Fewer clients will use it | **Yes** |
 

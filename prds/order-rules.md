@@ -109,7 +109,7 @@ This works well enough in the US, where a price step is almost always one cent. 
 - **A price far from the market is accepted.** An order for Samsung Electronics that far from the market would be outside the
   day's range, and KRX would reject it.
 
-This was a paper account, so a real account may answer differently. It also has no stocks from outside the US, so I could
+This was a paper account, so a real account may answer differently. It also has no stocks listed outside the US, so I could
 not see how Alpaca answers a wrong order for Hong Kong.
 
 ## Would it be used again in the next market?
