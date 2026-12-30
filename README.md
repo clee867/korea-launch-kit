@@ -25,8 +25,8 @@ The [full plan](prds/korean-stocks.md) takes about 15 minutes to read.
 ## The two tools
 
 Korean stocks trade under rules that an app built for US stocks does not know. A stock can move only ±30% a day, prices
-move in fixed steps, and some companies limit how much foreigners may own. Korea also wants a report on what each foreign
-client traded. Each tool handles one side of this:
+move in fixed steps, and some companies limit how much foreigners may own. The Korean government also wants a report on
+what each foreign client traded. Each tool handles one side of this:
 
 1. **The order checker** ([PRD](prds/order-rules.md)) works before and during an order. First it tells a partner's app which
    prices, sizes and kinds of order work for a Korean stock, so that the client can enter only those. Then it checks every
