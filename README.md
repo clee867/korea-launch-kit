@@ -80,7 +80,7 @@ flowchart LR
 
 ## What the tools say
 
-Both examples are real output from the demo. The codes, such as `005930:XKRX`, are how Korean stocks are named: six
+The two Korean examples are real output from the demo. Codes such as `005930:XKRX` are how Korean stocks are named: six
 characters for the company, and `XKRX` for Korea's main stock market.
 
 **When an order arrives wrong.** An AI agent that learned from US stocks sends an order with three habits that do not
