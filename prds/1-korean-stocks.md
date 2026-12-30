@@ -191,9 +191,9 @@ A partner should come in only after the account, the price data, the order rules
 | 6 | Run a pilot with one partner | 1 to 5 | No wrong order got through, and every difference in the records has an explanation |
 | 7 | Add more partners | 6 | The guide for developers is public, and each partner has signed |
 
-**How long it could take.** Webull signed with a Korean broker, Kiwoom Securities, in February 2026 and opened Korean
-stocks nine months later, in November. Alpaca and Eugene signed their memorandum in July 2026, so the same pace would
-mean a launch around April 2027.
+**How long it could take.** Webull signed a memorandum with a Korean broker, Meritz Securities, in November 2025 and a
+contract in February 2026. It opened Korean stocks in November 2026, a year after the memorandum. Alpaca and Eugene
+signed their memorandum in July 2026, so the same pace would mean a launch around July 2027.
 
 **What comes later:** Nextrade (see below), KRX's evening session (the After-Market), exchange-traded funds once Korean
 rules allow them in an omnibus account, and short selling through separate accounts.

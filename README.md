@@ -9,8 +9,9 @@ the coming months. I am a Stanford MBA student with more than eight years of exp
 - **How to get in:** through a Korean broker, with one omnibus account. That is one account in Alpaca's name, shared by
   all its clients outside Korea. Alpaca needs no Korean license, and clients stay in the app they already use.
 - **Where to start:** one partner, limit orders that last one day, and regular hours only. The stocks can include small
-  companies from the first day. Webull, another broker, needed nine months from signing with a Korean broker to its
-  launch. Alpaca signed its first Korean agreements in July 2026, so the same pace would mean around April 2027.
+  companies from the first day. Webull, another broker, needed about a year from its first agreement with a Korean
+  broker to its launch. Alpaca signed its first Korean agreements in July 2026, so the same pace would mean around July
+  2027.
 - **What to build:** the [order rules](prds/2-order-rules.md) and the [reports on clients'
   trades](prds/3-client-reports.md). Every partner needs the first. The second needs the records of every partner's
   clients, and these come together only at Alpaca. Custody and price data can be bought.
