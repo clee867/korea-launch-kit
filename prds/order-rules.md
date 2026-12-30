@@ -86,10 +86,30 @@ Four things follow from this comparison:
   Alpaca also plans to add, limits most stocks to a 10% move a day. If few orders are rejected there for these reasons,
   Korea may not need this data at launch. [The last section](#what-i-do-not-know-yet) says how I would check.
 
-**Alpaca's US error says what is wrong, but not what would work.** On December 29, 2026, I sent an order for one Apple share
-at $150.001 to an Alpaca paper account. Alpaca rejected it with this message: "invalid limit_price 150.001. sub-penny
-increment does not fulfill minimum pricing criteria." In the US this is enough, because the step is almost always one cent.
-In Korea the step depends on the price, so the client also needs to see a price that works.
+## What Alpaca answers today
+
+On December 29, 2026, I sent orders for Apple to an Alpaca paper account, which uses no real money. Apple traded near $343.
+Anyone can repeat the test with [examples/paper_test.py](../examples/paper_test.py).
+
+| I sent | Alpaca answered |
+|---|---|
+| 1 share at $150.00, for today (`day`) | Accepted |
+| 1 share at $1.00, `day` | Accepted |
+| 1 share at $150.001, `day` | Rejected, code 42210000: "invalid limit_price 150.001. sub-penny increment does not fulfill minimum pricing criteria" |
+| 1.5 shares at $150.00, good-till-cancelled (`gtc`) | Rejected, code 42210000: "fractional orders must be DAY orders" |
+| Both mistakes: 1.5 shares at $150.001, `gtc` | Rejected, code 42210000, with only the message about the price |
+
+This works well enough in the US, where a price step is almost always one cent. Four things would be harder in Korea:
+
+- **Alpaca names one mistake at a time.** In the last test, I corrected the price and was rejected again, this time for
+  `gtc`. An order with two mistakes needed three tries. An order made for the US can easily break three Korean rules at once.
+- **Different mistakes have the same code.** An app has to read the English sentence to find out what to correct.
+- **The message says what is wrong, but not what would work.** In Korea the step depends on the price, so the client also
+  needs to see a price that works.
+- **A price far from the market is accepted.** An order for Samsung Electronics that far from the market would be outside the
+  day's range, and KRX would reject it.
+
+The account has no stocks from outside the US, so I could not see how Alpaca answers a wrong order for Hong Kong.
 
 ## Options I considered
 
@@ -153,4 +173,4 @@ The pilot would give the first numbers. From outside Alpaca, I do not have the d
 | Partners need the price steps as data | Korea has different steps at different prices. So does Hong Kong, and I do not know how partners deal with it there | **Check this first.** Count the Hong Kong orders rejected for a wrong price step. If there are few, leave the steps out |
 | Partners need today's price range as data | The range changes every trading day, so a developer cannot write it into the app once | If Saudi stocks go live before Korea, count the orders rejected for being outside the 10% range. Korea's range is wider, so it should cause fewer rejections. If not, ask three partner developers how they would find the range without Alpaca |
 | Even a good screen lets some wrong orders through | A stock can be halted after the client opens the screen, and some clients send orders by API without any screen | Ask a Korean broker why orders from its foreign accounts were rejected in one month |
-| Partners want a suggested fix and not only an error | I have no evidence yet | Show both answers to three partner developers |
+| Partners want a suggested fix and not only an error | [My test](#what-alpaca-answers-today) shows that today's error does not include one. I have no evidence yet that partners want it | Show both answers to three partner developers |

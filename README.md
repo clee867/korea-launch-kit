@@ -96,6 +96,17 @@ REJECTED
 SUGGESTED FIX  qty=1, limit_price=183700, time_in_force=day
 ```
 
+**For comparison, this is how Alpaca answers a US order today.** I sent an order with two mistakes to an Alpaca paper
+account, which uses no real money. Alpaca names one mistake at a time, so the order needed three tries:
+
+```
+buy 1.5 AAPL @ 150.001 gtc   REJECTED  invalid limit_price 150.001. sub-penny increment does not fulfill ...
+buy 1.5 AAPL @ 150.00  gtc   REJECTED  fractional orders must be DAY orders
+buy 1.5 AAPL @ 150.00  day   ACCEPTED
+```
+
+The PRD shows [the full test and what it means for Korea](prds/order-rules.md#what-alpaca-answers-today).
+
 **At the end of the quarter.** The tool compares two lists: the shares that Alpaca's records say its clients own, and
 the shares that the Korean broker holds in the shared account. Here they differ by 3 shares of SK hynix, a chip maker
 with the code `000660`. The tool finds the trade behind the difference and holds back the report until someone has
@@ -148,6 +159,9 @@ python3 -m korea_kit check examples/korea-order.json --at 2026-12-28T10:30+09:00
 export APCA_API_KEY_ID=... APCA_API_SECRET_KEY=...   # free paper keys
 python3 -m korea_kit submit examples/us-order.json
 
+# Repeat the test of how Alpaca answers wrong US orders. It cancels every order that is accepted.
+python3 examples/paper_test.py
+
 # Compare the records for one quarter and draft the report.
 python3 -m korea_kit reconcile data/2026-q4-corrected --quarter 2026-Q4
 ```
@@ -158,7 +172,7 @@ Tests: `pip install -e ".[dev]" && pytest`
 
 - **No real orders in Korea.** Korean orders are simulated, and nothing is sent to KRX or to a Korean broker. US orders
   go only to Alpaca's paper trading, which uses no real money. I tested this with an Alpaca paper account on December 29,
-  2026. Alpaca accepted a valid order and rejected one with a wrong price.
+  2026.
 - **No live data.** Trading stops and warning labels come from sample files, and the calendar ends on January 29, 2027.
   After that date, the tool rejects orders instead of guessing.
 - **No partner interviews.** The PRDs say which parts are my guess and how to test them.

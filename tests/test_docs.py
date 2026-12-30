@@ -86,3 +86,11 @@ def test_links_between_pages_work(page):
 def test_halt_reasons_are_documented():
     rules = (ROOT / "docs/RULES.md").read_text("utf-8")
     assert all(f"`{code}`" in rules for code in HALT_REASONS)
+
+
+def test_paper_test_sends_the_orders_that_the_prd_describes():
+    page = (ROOT / "prds/order-rules.md").read_text("utf-8")
+    table = page.split("## What Alpaca answers today")[1].split("\n## ")[0]
+    script = (ROOT / "examples/paper_test.py").read_text("utf-8")
+    for price in ("150.00", "1.00", "150.001"):
+        assert f"${price}" in table and f'"{price}"' in script

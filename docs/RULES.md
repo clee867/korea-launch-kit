@@ -188,7 +188,8 @@ halted on KRX until 09:00 but [traded on Nextrade from 08:00](https://biz.sbs.co
 | Its live data for US stocks has both | [Alpaca US stock data](https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data) |
 | Alpaca rejects a US limit price with too many decimals | [Alpaca order guide](https://docs.alpaca.markets/us/docs/orders-at-alpaca.md) |
 | The error for this has the code 42210000 | [Alpaca order guide](https://docs.alpaca.markets/us/docs/orders-at-alpaca.md) |
-| A US order at $150.001 was rejected with that code and the message "invalid limit_price 150.001. sub-penny increment does not fulfill minimum pricing criteria" | My test with an Alpaca paper account, December 29, 2026 |
+| Two different mistakes, a price of $150.001 and a `gtc` order for 1.5 shares, both came back with that code. An order with both mistakes got only the message about the price | My test with an Alpaca paper account, December 29, 2026. [examples/paper_test.py](../examples/paper_test.py) repeats it |
+| A US stock's data has no field for the price step. Bitcoin's data has `price_increment` | The same account, December 29, 2026 |
 
 ### How other markets work
 
