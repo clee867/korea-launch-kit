@@ -89,7 +89,7 @@ def test_halt_reasons_are_documented():
 
 
 def test_paper_test_sends_the_orders_that_the_prd_describes():
-    page = (ROOT / "prds/order-rules.md").read_text("utf-8")
+    page = (ROOT / "prds/2-order-rules.md").read_text("utf-8")
     table = page.split("## What Alpaca answers today")[1].split("\n## ")[0]
     script = (ROOT / "examples/paper_test.py").read_text("utf-8")
     for price in ("150.00", "1.00", "150.001"):

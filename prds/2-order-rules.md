@@ -1,6 +1,6 @@
-# PRD 1: Order rules for Korean stocks
+# 2. PRD: Order rules for Korean stocks
 
-Draft, December 29, 2026. Part of the [launch plan for Korean stocks](korean-stocks.md).
+Draft, December 29, 2026. Part of the [launch plan for Korean stocks](1-korean-stocks.md).
 
 *New to the Korean market? [Korean stocks in five minutes](../docs/KOREA_BASICS.md) explains the terms used here.*
 

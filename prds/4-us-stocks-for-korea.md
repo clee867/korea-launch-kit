@@ -1,4 +1,4 @@
-# PRD: US stock orders from Korean brokers
+# 4. PRD: US stock orders from Korean brokers
 
 Draft, December 29, 2026. Written from outside Alpaca, from public information only.
 

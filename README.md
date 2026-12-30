@@ -10,18 +10,18 @@ the coming months. I am a Stanford MBA student with more than eight years of exp
   clients share. Alpaca needs no Korean licence, and clients stay in the app they already use.
 - **Where to start:** one partner, limit orders for the day, and regular hours only, but with small companies as well as
   large ones. Webull needed nine months from its agreement to its launch. The same pace would mean around April 2027.
-- **What to build:** the [order rules](prds/order-rules.md) and the [reports on clients' trades](prds/client-reports.md).
+- **What to build:** the [order rules](prds/2-order-rules.md) and the [reports on clients' trades](prds/3-client-reports.md).
   Every partner needs the first. The second needs the records of every partner's clients, and these come together only at
   Alpaca. Custody and prices can be bought.
 - **What is easy to miss:** the account is shared, and so is the trouble. As I read the Korean rules, one client who does not
   pay for a trade, or whose algorithm goes wrong, can slow or stop [everyone else in the
-  account](prds/korean-stocks.md#one-account-shared-trouble).
+  account](prds/1-korean-stocks.md#one-account-shared-trouble).
 - **What it could earn:** from $160,000 to $3.2 million a year in trading fees, if Alpaca's clients trade 1% to 10% as much
-  as those of Interactive Brokers. This is a [rough estimate](prds/korean-stocks.md#what-it-could-earn) from public numbers.
+  as those of Interactive Brokers. This is a [rough estimate](prds/1-korean-stocks.md#what-it-could-earn) from public numbers.
 - **What I do not know:** which partners should go first, and how much their clients would trade. I would [ask
-  them](prds/korean-stocks.md#what-i-do-not-know-yet) while the build is under way.
+  them](prds/1-korean-stocks.md#what-i-do-not-know-yet) while the build is under way.
 
-The [full plan](prds/korean-stocks.md) takes about 15 minutes to read.
+The [full plan](prds/1-korean-stocks.md) takes about 15 minutes to read.
 
 ## The two tools
 
@@ -29,10 +29,10 @@ Korean stocks trade under rules that an app built for US stocks does not know. A
 move in fixed steps, and some companies limit how much foreigners may own. The Korean government also wants a report on
 what each foreign client traded. Each tool handles one side of this:
 
-1. **The order checker** ([PRD](prds/order-rules.md)) works before and during an order. First it tells a partner's app which
+1. **The order checker** ([PRD](prds/2-order-rules.md)) works before and during an order. First it tells a partner's app which
    prices, sizes and kinds of order work for a Korean stock, so that the client can enter only those. Then it checks every
    order that arrives. If something is wrong, it says what, and what would work instead.
-2. **The omnibus reconciler** ([PRD](prds/client-reports.md)) works after the trade. It compares Alpaca's client records with
+2. **The omnibus reconciler** ([PRD](prds/3-client-reports.md)) works after the trade. It compares Alpaca's client records with
    the trades in the shared account, finds the trade behind any difference, and drafts the report that Korea requires every
    quarter.
 
@@ -63,13 +63,13 @@ exchange, the shared account and the rules in plain words, and compares each wit
 
 | If you have | Read |
 |---|---|
-| 3 minutes | [One partner adds Samsung Electronics](prds/order-rules.md#example-one-partner-adds-samsung-electronics), the story behind the picture above |
-| 15 minutes | The [launch plan for Korean stocks](prds/korean-stocks.md): why, for whom, what it could earn, what to build or buy, and in what order |
+| 3 minutes | [One partner adds Samsung Electronics](prds/2-order-rules.md#example-one-partner-adds-samsung-electronics), the story behind the picture above |
+| 15 minutes | The [launch plan for Korean stocks](prds/1-korean-stocks.md): why, for whom, what it could earn, what to build or buy, and in what order |
 | An app to connect | The [draft guide for developers](docs/KOREA_MARKET_GUIDE.md), written as Alpaca's own page on Korea could look |
 
 **Korean stocks are only one part of the picture.** Since July 2026, Alpaca has announced first agreements with four
-Korean companies. They also cover [Korean index options for foreigners](prds/kospi-200-options.md) and [US stocks for
-Koreans](prds/us-stocks-for-korea.md). Each has a PRD here, but no code. The [Korea plan](docs/KOREA_PLAN.md) puts all three
+Korean companies. They also cover [Korean index options for foreigners](prds/5-kospi-200-options.md) and [US stocks for
+Koreans](prds/4-us-stocks-for-korea.md). Each has a PRD here, but no code. The [Korea plan](docs/KOREA_PLAN.md) puts all three
 side by side.
 
 Every fact has a source in [docs/RULES.md](docs/RULES.md). Each PRD also says what I have not confirmed and how I would
@@ -122,7 +122,7 @@ buy 1.5 AAPL @ 150.00  gtc   REJECTED  fractional orders must be DAY orders
 buy 1.5 AAPL @ 150.00  day   ACCEPTED
 ```
 
-The PRD shows [the full test and what it means for Korea](prds/order-rules.md#what-alpaca-answers-today).
+The PRD shows [the full test and what it means for Korea](prds/2-order-rules.md#what-alpaca-answers-today).
 
 **At the end of the quarter.** The tool compares two lists: the shares that Alpaca's records say its clients own, and
 the shares that the Korean broker holds in the shared account. Here they differ by 3 shares of SK hynix, a chip maker

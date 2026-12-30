@@ -329,7 +329,7 @@ A sell never needs a confirmation, because a client must always be able to get o
   dividend, is therefore one trading day before the record date. In the US, the two dates are the same day.
 - **Tax on dividends.** Korea takes 22% before the dividend is paid out. A tax treaty may give your client a lower rate, but
   an omnibus account gets the full 22% first, and the difference has to be claimed back later. Show the 22% on your screen.
-  The [launch plan](../prds/korean-stocks.md#the-shared-account-also-costs-clients-some-dividend-tax) has an example.
+  The [launch plan](../prds/1-korean-stocks.md#the-shared-account-also-costs-clients-some-dividend-tax) has an example.
 
 ## 12. Error codes
 
@@ -395,7 +395,7 @@ each trade, but only as a code. A regulator can ask for the name behind the code
 **Can our clients trade with a bot or an AI agent?** Korean rules allow it, but tell Alpaca before they start. When a
 system sends orders with no person involved, the Korean broker has to report the account to KRX. There is also a risk
 for others. All clients share one account, so one broken bot could stop everyone's orders. The [launch
-plan](../prds/korean-stocks.md#one-account-shared-trouble) explains why.
+plan](../prds/1-korean-stocks.md#one-account-shared-trouble) explains why.
 
 **Can we undo a trade that a client made by mistake?** No. KRX helps only with very large mistakes, where the loss is 10
 billion KRW (about $7.5 million) or more. Even then the trade stands, and KRX only changes its price. A mistaken buy is
@@ -403,4 +403,4 @@ moved to 10% above the price just before the mistake, and a mistaken sale to 10%
 part of the loss. The Korean broker has to ask within 30 minutes, and KRX may refuse.
 
 **Can hedge funds sell short?** Not through this shared account. They would need an account of their own. See the [launch
-plan](../prds/korean-stocks.md#who-can-use-it-at-launch).
+plan](../prds/1-korean-stocks.md#who-can-use-it-at-launch).

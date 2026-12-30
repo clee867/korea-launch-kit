@@ -20,7 +20,7 @@ a different part of Alpaca's platform and meets a different obstacle in Korea. T
 | **What Alpaca can reuse** | Its setup for other non-US stocks, such as Hong Kong | Its options on US indexes | Its trading in the US, by day and by night |
 | **Hardest Korean rule** | Every client's trades have to be reported after each quarter | Not everyone may trade, and each client's position has a limit | The shares have to go to a custodian that Korea's depository chooses |
 | **Where I would start** | Limit orders during regular hours | Buying only, for clients outside the US | Becoming a second US broker for Korean firms |
-| **More in this repository** | [Launch plan](../prds/korean-stocks.md), two PRDs with working tools, and a [guide for developers](KOREA_MARKET_GUIDE.md) | [Options PRD](../prds/kospi-200-options.md) | [US stocks PRD](../prds/us-stocks-for-korea.md) |
+| **More in this repository** | [Launch plan](../prds/1-korean-stocks.md), two PRDs with working tools, and a [guide for developers](KOREA_MARKET_GUIDE.md) | [Options PRD](../prds/5-kospi-200-options.md) | [US stocks PRD](../prds/4-us-stocks-for-korea.md) |
 
 The picture shows how orders and shares would move. In businesses 1 and 2, orders travel from abroad into Korea. In
 business 3, they travel from Korea to the US.
@@ -61,8 +61,8 @@ order to a Korean broker, where all foreign clients share one account in Alpaca'
 | Records of every partner's clients | The shared account sits at another company, and regulators want a report on each client | Compare the two sets of records every day, and build the quarterly report from them |
 | Many clients who trade through an API | Korean rules apply to the shared account, so one client's mistake can reach all the others | Watch each client, and be able to stop one without stopping the rest |
 
-The details are in the [launch plan](../prds/korean-stocks.md), the PRD for the [order rules](../prds/order-rules.md) and the
-PRD for the [client reports](../prds/client-reports.md).
+The details are in the [launch plan](../prds/1-korean-stocks.md), the PRD for the [order rules](../prds/2-order-rules.md) and the
+PRD for the [client reports](../prds/3-client-reports.md).
 
 ## 2. Foreigners trade Korean index options
 
@@ -82,7 +82,7 @@ of the KOSPI 200. The same thing happened in February 2024, and access came back
 switch US access on and off without new code.
 
 **The riskiest assumption is demand.** I found no proof that ordinary investors outside Korea want these options, so I would
-test it before building. The details are in the [options PRD](../prds/kospi-200-options.md).
+test it before building. The details are in the [options PRD](../prds/5-kospi-200-options.md).
 
 ## 3. Koreans trade US stocks
 
@@ -100,7 +100,7 @@ announcement does not say which Korean broker would take part, so I plan with Da
 | A message for every US trade that is cancelled or corrected | In August 2024, about 630 billion KRW (about $470 million) of Korean orders were cancelled in one day | Reverse many trades at once, before the US market opens |
 
 **The riskiest assumption is settlement.** I do not know whether Alpaca can deliver shares to that custodian today, so I would
-test it before anything else. The details are in the [US stocks PRD](../prds/us-stocks-for-korea.md).
+test it before anything else. The details are in the [US stocks PRD](../prds/4-us-stocks-for-korea.md).
 
 ## What to build once
 

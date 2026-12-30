@@ -1,4 +1,4 @@
-# Launch plan: Korean stocks on Alpaca
+# 1. Launch plan: Korean stocks on Alpaca
 
 Draft, December 29, 2026. Written from outside Alpaca, from public information only.
 
@@ -35,8 +35,8 @@ Korean securities, which is about the whole market. The order rules here already
 foreign owners, so small companies do not have to wait.
 
 *This plan covers one of the three businesses in the [Korea plan](../docs/KOREA_PLAN.md). The other two have their own
-documents: [Korean investors who trade US stocks](us-stocks-for-korea.md) and [foreign investors who trade Korean index
-options](kospi-200-options.md).*
+documents: [Korean investors who trade US stocks](4-us-stocks-for-korea.md) and [foreign investors who trade Korean index
+options](5-kospi-200-options.md).*
 
 ## Why now
 
@@ -111,8 +111,8 @@ do well, and buy the rest.
 
 | Part | What it does | Build or buy |
 |---|---|---|
-| Order rules and trading stops | Tells a partner's app which orders work for a stock, and checks every order that still arrives | **Build.** Every partner needs it. See the [order rules PRD](order-rules.md), with working code |
-| Reports on clients' trades | Compares Alpaca's records with the Korean broker's every day, then drafts the quarterly report | **Build.** The records of all partners' clients come together only at Alpaca. See the [client reports PRD](client-reports.md), with working code |
+| Order rules and trading stops | Tells a partner's app which orders work for a stock, and checks every order that still arrives | **Build.** Every partner needs it. See the [order rules PRD](2-order-rules.md), with working code |
+| Reports on clients' trades | Compares Alpaca's records with the Korean broker's every day, then drafts the quarterly report | **Build.** The records of all partners' clients come together only at Alpaca. See the [client reports PRD](3-client-reports.md), with working code |
 | Balances in won | Shows partners how much a client can spend on Korean stocks | **Build.** Alpaca already does this for its other global stocks, in euros, pounds, Hong Kong dollars and riyals. Its guide does not list won yet |
 | Account and money | Holds the shares, changes dollars into won and settles the trades | **Buy** from the Korean broker and a custodian bank |
 | Prices | Lets partners show KRX prices | **Buy.** This needs a licence for KRX's data |
@@ -141,7 +141,7 @@ guidelines](../docs/RULES.md#one-account-many-clients), so it is the first thing
 | If one client | Then the whole account may | So Alpaca needs |
 |---|---|---|
 | Buys shares and does not pay, and Alpaca does not pay for the client in time | Have to pay for every buy in full and in cash before the order, for 30 days | To set aside the client's full payment before the order leaves |
-| Sells shares and does not deliver them in time | Have to hand over the shares before every sale, for 120 days | To check that the client owns the shares before the order leaves |
+| Sells shares, and they do not arrive by settlement day | Have to hand over the shares before every sale, for 120 days. Normally the client only has to own them at the time of the order, and they are handed over two trading days later | To check that the client owns the shares before the order leaves, and that the custodian sends them in time |
 | Sends orders that could move a price unfairly, such as large orders that are changed and cancelled again and again | Have its orders refused by the Korean broker, unless Alpaca stops that client first | To watch each client, and to be able to stop one client without stopping the others |
 | Trades with an algorithm that goes wrong | Have all its orders cancelled and new ones blocked for at least 10 minutes, if the Korean broker asks KRX for this | To limit how many orders each client can send |
 | Is under review by a Korean regulator, and Alpaca does not hand over the client's records | Have its trading stopped by the Korean broker | To keep client records ready, so that they can go out the day someone asks |

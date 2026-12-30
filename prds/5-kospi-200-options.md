@@ -1,4 +1,4 @@
-# PRD: KOSPI 200 options for investors outside Korea
+# 5. PRD: KOSPI 200 options for investors outside Korea
 
 Draft, December 29, 2026. Written from outside Alpaca, from public information only.
 

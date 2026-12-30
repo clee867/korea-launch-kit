@@ -1,6 +1,6 @@
-# PRD 2: Reports on foreign clients' trades
+# 3. PRD: Reports on foreign clients' trades
 
-Draft, December 29, 2026. Part of the [launch plan for Korean stocks](korean-stocks.md).
+Draft, December 29, 2026. Part of the [launch plan for Korean stocks](1-korean-stocks.md).
 
 *New to the Korean market? [Korean stocks in five minutes](../docs/KOREA_BASICS.md) explains the terms used here.*
 
@@ -9,7 +9,7 @@ it](../README.md#try-it).
 
 ## Summary
 
-The [launch plan](korean-stocks.md) proposes that all foreign clients trade Korean stocks through one omnibus account,
+The [launch plan](1-korean-stocks.md) proposes that all foreign clients trade Korean stocks through one omnibus account,
 which a Korean broker opens in Alpaca's name. This makes trading easy for clients, but it hides them from Korea. The
 Korean broker sees that the account bought 8 shares, and not who bought them.
 
