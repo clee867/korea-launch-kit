@@ -64,8 +64,9 @@ reasons:
   and other brokers. In 2021, the last year for which [I found numbers](../docs/RULES.md#foreign-investors-in-korea),
   individuals had 64% of the accounts there but only 37% of the money. Alpaca has large clients too, but many of its
   partners are investing apps for individuals, who usually trade smaller amounts.
-- **Alpaca does not reach investors directly.** Interactive Brokers can offer Korea to all its clients at once. At
-  Alpaca, each partner has to switch Korea on first.
+- **Alpaca offers stocks from outside the US through partners.** Interactive Brokers can offer Korea to all its clients at
+  once. At Alpaca, each partner has to switch Korea on first. Alpaca also has clients of its own, who trade US stocks
+  through its Trading API. I found no stocks from outside the US for them yet, so I do not count them here.
 
 The kind of client could change the result a lot, because a few trading firms can trade more than thousands of app
 users. So the first number I would ask for inside Alpaca is how much each kind of client trades today.

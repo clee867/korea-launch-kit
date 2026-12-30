@@ -41,8 +41,8 @@ A PRD, a product requirements document, says what to build, for whom and why.
 offers only valid prices and sizes. Third, the same screen when the whole market stops, with the reason and the
 time when orders open again.](docs/img/order-screens.png)
 
-*Alpaca's customers are other brokers and apps, called partners, and each partner designs its own screen. So the first panel
-is what this project adds. The other two are a sketch of what a partner could build with it.*
+*Alpaca offers stocks from outside the US through other brokers and apps, called partners, and each partner designs its own
+screen. So the first panel is what this project adds. The other two are a sketch of what a partner could build with it.*
 
 ## Try it
 
