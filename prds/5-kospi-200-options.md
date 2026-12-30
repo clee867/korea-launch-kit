@@ -41,12 +41,12 @@ price he paid. The put covers the whole market and not his two stocks, and the a
 ## Why now
 
 - **Night trading in Korea is growing fast.** For KOSPI 200 futures, the average amount traded per night rose from 4.9
-  trillion KRW (about $3.7 billion) in December 2025 to 14.6 trillion KRW (about $11 billion) in the first week of May 2026,
-  counting both buys and sells.
+  trillion KRW (about $3.7 billion) in December 2025 to 14.6 trillion KRW (about $11 billion) in the first week of May
+  2026, counting both buys and sells.
 - **The Korean night is daytime for many of Alpaca's partners.** The night session runs from 18:00 to 06:00 in Seoul. In
   winter, that is 09:00 to 21:00 in London and 13:00 to 01:00 in Dubai.
-- **Alpaca already has a similar product.** It offers options on US indexes such as the S&P 500. They pay out in cash, and
-  they can be used only on the last day. KOSPI 200 options work the same way.
+- **Alpaca already has a similar product.** It offers options on US indexes such as the S&P 500. They pay out in cash,
+  and they can be exercised only on the last day. KOSPI 200 options work the same way.
 
 ## The riskiest assumption
 

@@ -69,14 +69,14 @@ wait.
 | `sessions` | An order sent while KRX is closed waits for the next opening auction. The tool then says that it has to be checked again | Alpaca already keeps such orders in its other non-US markets. The second check is a design choice | [Alpaca global stocks guide](https://docs.alpaca.markets/us/docs/global-stocks) |
 | `sessions` | `extended_hours: true` sends an order to the After-Market. Without it, the order waits for the next day | Design choice, to match Alpaca's US field. Alpaca's guide says not to send it for non-US stocks today | [Alpaca global stocks guide](https://docs.alpaca.markets/us/docs/global-stocks) |
 
-#### Kinds of order
+#### Order types
 
 Alpaca's names for how long an order lasts are used here: `day` ends with the trading day, `gtc` stays open until it is
 cancelled, `ioc` fills at once as far as it can, and `fok` fills at once in full or not at all.
 
 | Id | Rule in the code | Basis | Source |
 |---|---|---|---|
-| `orders` | The tool takes only `limit` and `market` orders | Design choice. KRX has more kinds, including a stop-limit order that ends the same day |  |
+| `orders` | The tool takes only `limit` and `market` orders | Design choice. KRX has more types, including a stop-limit order that ends the same day |  |
 | `orders` | There is no `gtc`. An order is valid only on the day KRX receives it. An order that did not fill in the regular session also does not carry over into the After-Market | Rulebook | KOSPI rule, Article 12. KOSPI detail, Article 13 |
 | `orders` | `ioc` and `fok` work only while orders fill one by one, and not during an auction, where all orders wait and fill together | Rulebook | KOSPI detail, Article 14(2). KOSDAQ detail, Article 8 |
 | `orders` | There are no market orders for a stock in liquidation trading, or for a newly listed stock before its first price | Rulebook | KOSPI detail, Article 14(2). KOSDAQ detail, Article 8 |
@@ -182,8 +182,8 @@ halted on KRX until 09:00 but [traded on Nextrade from 08:00](https://biz.sbs.co
 | A market is switched on for each account, with names such as `hk_equity` and `ksa_equity` | [Alpaca global stocks guide](https://docs.alpaca.markets/us/docs/global-stocks), [Alpaca Saudi guide](https://docs.alpaca.markets/us/docs/global-stocks-xsau.md) |
 | The guide for non-US stocks says how long orders last, what happens when a market is closed, what Alpaca charges, and which corporate actions it supports | [Alpaca global stocks guide](https://docs.alpaca.markets/us/docs/global-stocks) |
 | Hong Kong stocks started with regular hours only, without fractional shares, and only for partners whose access Alpaca has turned on | [Alpaca, December 1, 2026](https://alpaca.markets/blog/alpaca-enables-hong-kong-stocks) |
-| Alpaca shows balances for its global stocks in euros, pounds, Hong Kong dollars and Saudi riyals. It offers parts of a share in Germany and the Netherlands, and in London only for ETFs | [Alpaca global stocks guide](https://docs.alpaca.markets/us/docs/global-stocks) |
-| Alpaca says that parts of a share are "coming soon" for Hong Kong | [Alpaca, December 1, 2026](https://alpaca.markets/blog/alpaca-enables-hong-kong-stocks) |
+| Alpaca shows balances for its global stocks in euros, pounds, Hong Kong dollars and Saudi riyals. It offers fractional shares in Germany and the Netherlands, and in London only for ETFs | [Alpaca global stocks guide](https://docs.alpaca.markets/us/docs/global-stocks) |
+| Alpaca says that fractional shares are "coming soon" for Hong Kong | [Alpaca, December 1, 2026](https://alpaca.markets/blog/alpaca-enables-hong-kong-stocks) |
 | For Hong Kong stocks, Alpaca sends `lot_size`, the smallest number of shares. Its guide does not mention price steps or a daily range | [Alpaca global stocks guide](https://docs.alpaca.markets/us/docs/global-stocks) |
 | For crypto, Alpaca sends `price_increment`, `min_order_size` and `min_trade_increment`. Its reference marks all three as crypto only | [Alpaca assets reference](https://docs.alpaca.markets/us/reference/get-v2-assets-1.md) |
 | Alpaca's live data for markets outside the US has no messages about trading stops, and no upper and lower price limits | [Alpaca market data v3](https://docs.alpaca.markets/us/docs/real-time-stock-data-v3) |
@@ -213,12 +213,12 @@ halted on KRX until 09:00 but [traded on Nextrade from 08:00](https://biz.sbs.co
 |---|---|
 | There were 53,372 two-minute price pauses from January to October 2026. The whole KOSPI market was stopped by a circuit breaker 11 times in 2026, up to early November | [eToday](https://etoday.co.kr/news/view/2644023), [eToday](https://www.etoday.co.kr/news/view/2644976) |
 | This makes about 264 price pauses per trading day: 53,372 divided by 202 trading days | My calculation |
-| A circuit breaker starts at its first level when KOSPI has been more than 8% below the previous close for one minute | [KRX circuit breakers](https://global.krx.co.kr/contents/GLB/06/0602/0602010204/GLB0602010204T2.jsp) |
+| A circuit breaker starts at its first level when KOSPI has been at least 8% below the previous close for one minute | [KRX circuit breakers](https://global.krx.co.kr/contents/GLB/06/0602/0602010204/GLB0602010204T2.jsp) |
 | Every sale of a stock is taxed at 0.20% in 2026, in KOSPI and in KOSDAQ. For KOSPI, most of this (0.15 points) is formally a separate tax for rural areas | [Tax Times](https://www.taxtimes.co.kr/news/article.html?no=272624) |
 | Korea takes 22% of a dividend paid to a foreign investor: 20%, plus a local tax of 2% | [Deloitte, 2026](https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-koreahighlights-2026.pdf), [PwC](https://taxsummaries.pwc.com/republic-of-korea/corporate/withholding-taxes) |
 | KOSPI companies that paid a dividend for 2025 paid 2.63% of the price of a common share on average | [ET News, from KRX data, April 2026](https://www.etnews.com/20260420000290) |
 | On $10,000 of stocks, 2.63% is $263. The difference between 22% and 15% of that is about $18 | My calculation |
-| Korean law treats a share as one piece. Korean brokers offer parts of a share through a trust. It holds the share and issues certificates for its parts | [FSC, September 2021](https://fsc.go.kr/eng/pr010101/76533) |
+| Korean law treats a share as one piece. Korean brokers offer fractional shares through a trust, which holds the share and issues certificates for its parts | [FSC, September 2021](https://fsc.go.kr/eng/pr010101/76533) |
 | Each Korean broker sets its own commission, has to publish it, and can charge it when a trade settles | KOSPI rule, Article 100. The KOSDAQ rule says the same |
 | KRX charged 0.0023% of a trade until December 2025. It then cut the fee for two months, to 0.00134% for limit orders and 0.00182% for market orders. I did not find the rate for December 2026 | [Kukinews, December 2025](https://www.kukinews.com/article/view/kuk202512150002) |
 | For its global stocks, Alpaca lists stamp duties, levies and exchange fees in each partner's fee schedule, and includes an estimate in the buying power for a buy | [Alpaca global stocks guide](https://docs.alpaca.markets/us/docs/global-stocks) |
@@ -243,15 +243,15 @@ halted on KRX until 09:00 but [traded on Nextrade from 08:00](https://biz.sbs.co
 | Alpaca's customers include investing apps such as Midas, Dime! and GoTrade, and also hedge funds and trading firms. Webull's logo is on the same page. Alpaca does not publish how much each group trades | [Alpaca Broker API](https://alpaca.markets/broker-api), [About Alpaca](https://alpaca.markets/about) |
 | 60 trillion KRW in about six and a half months makes about 110 trillion KRW, or roughly $80 billion, in a year | My calculation |
 | How much Alpaca's clients would trade (1% to 10% of what those of Interactive Brokers trade), how much of a trading fee Alpaca keeps (0.02% to 0.04%) and what the team costs ($1 million a year) | My assumptions. I found no public number |
-| A member of KRX needs a Korean licence for investment trading or brokerage. A member for stocks only needs at least 10 billion KRW of capital | [KRX member qualifications](https://global.krx.co.kr/contents/GLB/01/0102/0102070100/GLB0102070100.jsp) |
-| Koscom, a company in the KRX group, sells the licences for KRX's live prices | [KRX data](https://data.krx.co.kr/contents/RDC/DATAINFO/sub/realtime.jsp) |
+| A member of KRX needs a Korean license for investment trading or brokerage. A member for stocks only needs at least 10 billion KRW of capital | [KRX member qualifications](https://global.krx.co.kr/contents/GLB/01/0102/0102070100/GLB0102070100.jsp) |
+| Koscom, a company in the KRX group, sells the licenses for KRX's live prices | [KRX data](https://data.krx.co.kr/contents/RDC/DATAINFO/sub/realtime.jsp) |
 | Futu started with Hana Securities on July 27, 2026 | [eToday](https://www.etoday.co.kr/news/view/2607715), [Finance Magnates, November 2026](https://www.financemagnates.com/forex/brokers/webull-opens-korean-stocks-to-hong-kong-clients-four-months-after-futu/) |
 | Interactive Brokers opened with more than 2,700 Korean securities, and Futu with more than 2,700 KOSPI and KOSDAQ stocks. Webull opened both markets, KOSPI and KOSDAQ, and gave no number | [Interactive Brokers, May 2026](https://www.interactivebrokers.com/en/general/about/mediaRelations/5-7-26.php), [Webull, November 2026](https://technode.global/prnasia/webull-hk-launches-korean-stock-trading/), [Finance Magnates, November 2026](https://www.financemagnates.com/forex/brokers/webull-opens-korean-stocks-to-hong-kong-clients-four-months-after-futu/) |
 | Interactive Brokers added Nextrade at the start of July 2026. It sends each order to the venue with the better price, KRX or Nextrade. Nextrade is open from 08:00 to 20:00 in Seoul, with short breaks | [Interactive Brokers](https://www.interactivebrokers.com/en/trading/nextrade.php), [Seoul Economic Daily, July 2026](https://en.sedaily.com/finance/2026/07/02/morgan-stanley-merrill-lynch-join-koreas-nxt-alternative) |
 | Nextrade opened on March 4, 2025. It trades 598 stocks in December 2026 and 630 from January 2027. KRX lists more than 2,600 | [Hankyung, February 2025](https://www.hankyung.com/article/2025022615816), [Korea Economic TV, December 2026](https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612240159), [Seoul Economic Daily, September 2026](https://m.sedaily.com/article/20095241) |
 | Foreign investors made up 19.18% of the trading on Nextrade from December 7 to 11, 2026, and 13.97% in July | [Seoul Economic Daily, December 2026](https://m.sedaily.com/article/20126563) |
 | The Korean broker and the foreign broker sign a contract first, and then open the custody account and the omnibus account. The guidelines say what the contract must contain | [KOFIA guidelines, April 2026](https://kofia.or.kr/brd/m_52/view.do?seq=262) |
-| The Korean broker checks the licence that the foreign broker holds at home. For a US firm, the examples are FINRA and SEC records. The guidelines do not ask for a Korean licence | [KOFIA guidelines, April 2026](https://kofia.or.kr/brd/m_52/view.do?seq=262) |
+| The Korean broker checks the license that the foreign broker holds at home. For a US firm, the examples are FINRA and SEC records. The guidelines do not ask for a Korean license | [KOFIA guidelines, April 2026](https://kofia.or.kr/brd/m_52/view.do?seq=262) |
 | In an omnibus account, the tax on a dividend is taken at the full rate for foreigners, because the account is in the foreign broker's name. The client with a right to a lower treaty rate, or the firm that paid the dividend, can claim the difference back afterwards | [KOFIA guidelines, April 2026](https://kofia.or.kr/brd/m_52/view.do?seq=262) |
 | Under the tax treaty between Korea and Singapore, Korea may take at most 15% of a dividend from a small investor. This includes the local tax | [Tax treaty, Articles 2 and 10](https://www.iras.gov.sg/irashome/uploadedFiles/IRASHome/Quick_Links/Singapore-Korea%20DTA%20(Ratified)(17%20Dec%202019).pdf) |
 | Clients must be told that their identity may go to Korean regulators, and they must agree | [KOFIA guidelines, April 2026](https://kofia.or.kr/brd/m_52/view.do?seq=262) |
@@ -271,9 +271,9 @@ means for the clients behind the account, so the effect on them is my own readin
 | The Korean broker must open an account with the customer before it takes an order. The rule does not define the customer in words | KOSPI rule, Articles 2 and 77 |
 | Normally an account is in the name of the person the trades are for. An omnibus account is an exception, in the foreign broker's name | [KOFIA guidelines, April 2026](https://kofia.or.kr/brd/m_52/view.do?seq=262) |
 | If a customer does not pay for a buy, the customer has to pay for every buy in full and in cash before the order, for 30 days. If a customer does not deliver sold shares, every sale needs the shares first, for 120 days | KOSPI rule, Article 89(1). KOSDAQ rule, Article 42(5) |
-| Normally, a customer who sells only has to own the shares at the time of the order and hands them over by settlement day. Shares that were bought but have not settled yet count as owned, and so do shares that are confirmed to be at another custodian | KOSPI rule, Articles 17(1) and 96(4) |
 | These two measures follow the customer and not the single account. They also apply to a customer who did not pay or deliver at another Korean broker | KOSPI rule, Article 89(1). [Korea Investment & Securities notice](https://securities.koreainvestment.com/main/customer/tradetransfer/_static/TF04da060000.jsp) on unpaid buys |
 | They do not apply if the unpaid amount is 100,000 KRW or less, or if the Korean broker accepts that the customer was not at fault | KOSPI rule, Article 89(2) |
+| Normally, a customer who sells only has to own the shares at the time of the order and hands them over by settlement day. Shares that were bought but have not settled yet count as owned, and so do shares that are confirmed to be at another custodian | KOSPI rule, Articles 17(1) and 96(4) |
 | The Korean broker can stop trading in an omnibus account if the foreign broker does not hand over client records | [KOFIA guidelines, April 2026](https://kofia.or.kr/brd/m_52/view.do?seq=262) |
 | Some orders are treated as a sign of unfair trading: large orders with little chance of filling, orders that are changed and cancelled again and again, and trades with oneself | Surveillance rule, Article 4 |
 | The Korean broker must watch for such orders, and warn the customer or refuse its orders | Surveillance rule, Article 6. Surveillance detail, Articles 2-2 and 3-8 |
@@ -306,7 +306,7 @@ means for the clients behind the account, so the effect on them is my own readin
 
 | Fact | Source |
 |---|---|
-| Alpaca offers options on four US indexes: SPX, XSP, VIX and DJX. They can be used only on their last day, pay out in cash, and are switched on for each account. An account at Level 2 may buy calls and puts, and may also sell puts that are covered by cash | [Alpaca index options guide](https://docs.alpaca.markets/us/docs/index-options.md), [Alpaca options levels](https://docs.alpaca.markets/us/docs/options-trading-overview) |
+| Alpaca offers options on four US indexes: SPX, XSP, VIX and DJX. They can be exercised only on their last day, pay out in cash, and are switched on for each account. An account at Level 2 may buy calls and puts, and may also sell puts that are covered by cash | [Alpaca index options guide](https://docs.alpaca.markets/us/docs/index-options.md), [Alpaca options levels](https://docs.alpaca.markets/us/docs/options-trading-overview) |
 | KRX's product page gives the value of one point, the price limits, the last trading days, the hours and the largest position for KOSPI 200 options | [KRX product page](https://global.krx.co.kr/contents/GLB/02/0201/0201040202/GLB0201040202.jsp) |
 | The price step of a standard contract is 0.01 points below a price of 10 points, and 0.05 from there. For the mini, it is 0.01 below 3 points, 0.02 from 3 and 0.05 from 10 | Derivatives detail, Article 6-2 |
 | Options that expire every week exist for the standard contract and not for the mini | Derivatives detail, Article 5-4 |

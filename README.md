@@ -6,18 +6,20 @@ the coming months. I am a Stanford MBA student with more than eight years of exp
 
 ## The plan in one minute
 
-- **How to get in:** through a Korean broker, with one omnibus account. That is one account in Alpaca's name that all foreign
-  clients share. Alpaca needs no Korean licence, and clients stay in the app they already use.
-- **Where to start:** one partner, limit orders for the day, and regular hours only, but with small companies as well as
-  large ones. Webull needed nine months from its agreement to its launch. The same pace would mean around April 2027.
-- **What to build:** the [order rules](prds/2-order-rules.md) and the [reports on clients' trades](prds/3-client-reports.md).
-  Every partner needs the first. The second needs the records of every partner's clients, and these come together only at
-  Alpaca. Custody and prices can be bought.
-- **What is easy to miss:** the account is shared, and so is the trouble. As I read the Korean rules, one client who does not
-  pay for a trade, or whose algorithm goes wrong, can slow or stop [everyone else in the
+- **How to get in:** through a Korean broker, with one omnibus account. That is one account in Alpaca's name, shared by
+  all its clients outside Korea. Alpaca needs no Korean license, and clients stay in the app they already use.
+- **Where to start:** one partner, limit orders that last one day, and regular hours only. The stocks can include small
+  companies from the first day. Webull, another broker, needed nine months from signing with a Korean broker to its
+  launch. Alpaca signed its first Korean agreements in July 2026, so the same pace would mean around April 2027.
+- **What to build:** the [order rules](prds/2-order-rules.md) and the [reports on clients'
+  trades](prds/3-client-reports.md). Every partner needs the first. The second needs the records of every partner's
+  clients, and these come together only at Alpaca. Custody and price data can be bought.
+- **What is easy to miss:** the account is shared, and so is the trouble. As I read the Korean rules, one client who
+  does not pay for a trade, or whose algorithm goes wrong, can slow or stop [everyone else in the
   account](prds/1-korean-stocks.md#one-account-shared-trouble).
-- **What it could earn:** from $160,000 to $3.2 million a year in trading fees, if Alpaca's clients trade 1% to 10% as much
-  as those of Interactive Brokers. This is a [rough estimate](prds/1-korean-stocks.md#what-it-could-earn) from public numbers.
+- **What it could earn:** from $160,000 to $3.2 million a year in trading fees, if Alpaca's clients trade 1% to 10% as
+  much as those of Interactive Brokers, a US broker that has offered Korean stocks since May 2026. This is a [rough
+  estimate](prds/1-korean-stocks.md#what-it-could-earn) from public numbers.
 - **What I do not know:** which partners should go first, and how much their clients would trade. I would [ask
   them](prds/1-korean-stocks.md#what-i-do-not-know-yet) while the build is under way.
 
@@ -25,16 +27,16 @@ The [full plan](prds/1-korean-stocks.md) takes about 15 minutes to read.
 
 ## The two tools
 
-Korean stocks trade under rules that an app built for US stocks does not know. A stock can move only ±30% a day, prices
-move in fixed steps, and some companies limit how much foreigners may own. The Korean government also wants a report on
-what each foreign client traded. Each tool handles one side of this:
+The Korea Exchange (KRX) has rules that an app built for US stocks does not know. A stock can move only ±30% a day,
+prices move in fixed steps, and some companies limit how much foreigners may own. The Korean government also wants a
+report on what each foreign client traded. Each tool handles one side of this:
 
-1. **The order checker** ([PRD](prds/2-order-rules.md)) works before and during an order. First it tells a partner's app which
-   prices, sizes and kinds of order work for a Korean stock, so that the client can enter only those. Then it checks every
-   order that arrives. If something is wrong, it says what, and what would work instead.
-2. **The omnibus reconciler** ([PRD](prds/3-client-reports.md)) works after the trade. It compares Alpaca's client records with
-   the trades in the shared account, finds the trade behind any difference, and drafts the report that Korea requires every
-   quarter.
+1. **The order checker** ([PRD](prds/2-order-rules.md)) works before and during an order. First it tells a partner's app
+   which prices, sizes and order types work for a Korean stock, so that the client can enter only those. Then it checks
+   every order that arrives. If something is wrong, it says what, and what would work instead.
+2. **The omnibus reconciler** ([PRD](prds/3-client-reports.md)) works after the trade. It compares Alpaca's client
+   records with the trades in the shared account, finds the trade behind any difference, and drafts the report that
+   Korea requires every quarter.
 
 A PRD, a product requirements document, says what to build, for whom and why.
 
@@ -101,13 +103,13 @@ The two Korean examples are real output from the demo. Codes such as `005930:XKR
 characters for the company, and `XKRX` for Korea's main stock market.
 
 **When an order arrives wrong.** An AI agent that learned from US stocks sends an order with three habits that do not
-work in Korea: a fraction of a share, a price in cents, and good-till-cancelled. The tool names all three problems at
-once and suggests an order that would work. 1,000 KRW is about 75 US cents.
+work in Korea: a fraction of a share, a price with decimals, and good-till-cancelled. The tool names all three problems
+at once and suggests an order that would work. 1,000 Korean won (KRW) is about 75 US cents.
 
 ```
 buy 1.5 005930:XKRX @ 183750.55 gtc  [regular]
 REJECTED
-  FRACTIONAL_QTY: KRX trades whole shares. 1.5 shares is not possible.
+  FRACTIONAL_QTY: KRX trades only whole shares, so 1.5 shares will not work.
   GTC_NOT_SUPPORTED: KRX orders end with the session. Use day and send the order again tomorrow.
   TICK_SIZE: 183,750.55 is not a valid price. At this level prices move in steps of 100 KRW.
 SUGGESTED FIX  qty=1, limit_price=183700, time_in_force=day
@@ -159,17 +161,17 @@ in January.
 
 - **Prevent first, then check.** The tool that tells an app what works and the tool that checks an order use the same
   code, so they give the same answer. A test checks this for every sample stock.
-- **Show every problem at once.** An app or an AI agent can then fix an order in one try instead of five.
+- **Show every problem at once.** An app or an AI agent can then fix an order in one try instead of several.
 - **A suggestion never hurts the client.** It never raises the price of a buy, lowers the price of a sell or increases
   the number of shares. If only a worse price would work, the tool shows the valid range and lets the client decide.
 - **An order that waits overnight is checked again.** KRX sets a new price range for every stock each morning, so a
   price that is valid today may not be valid tomorrow. The tool lists what has to be checked again when the market
   opens.
-- **A risky stock can still be traded, but with a warning.** For the two riskiest kinds, a warning is not enough: a stock
-  on its first trading day, and a stock in its last days on the market. Before buying one, the client has to agree, for
-  example by ticking "I understand the risk" in the app. The app then adds this answer to the order as
-  `risk_confirmed: true`. Without it, the tool rejects the order. The tool never adds it for an AI agent, because a person
-  has to agree.
+- **A risky stock can still be traded, but with a warning.** For the two riskiest kinds, a warning is not enough: a
+  stock on its first trading day, and a stock in its last days on the market. Before buying one, the client has to
+  agree, for example by ticking "I understand the risk" in the app. The app then adds this answer to the order as
+  `risk_confirmed: true`. Without it, the tool rejects the order. The tool never adds it for an AI agent, because a
+  person has to agree.
 - **No report while something is unexplained.** The tool also refuses client files that contain a real name or a
   passport number, and clients who may not use the shared account, such as pension funds.
 
@@ -200,8 +202,8 @@ Tests: `pip install -e ".[dev]" && pytest`
 ## Limits
 
 - **No real orders in Korea.** Korean orders are simulated, and nothing is sent to KRX or to a Korean broker. US orders
-  go only to Alpaca's paper trading, which uses no real money. I tested this with an Alpaca paper account on December 29,
-  2026.
+  go only to Alpaca's paper trading, which uses no real money. I tested this with an Alpaca paper account on December
+  29, 2026.
 - **No live data.** Trading stops and warning labels come from sample files, and the calendar ends on January 29, 2027.
   After that date, the tool rejects orders instead of guessing.
 - **No partner interviews.** The PRDs say which parts are my guess and how to test them.
@@ -211,8 +213,9 @@ Tests: `pip install -e ".[dev]" && pytest`
 - **Not checked by the tools:** short sales, because the order checker does not know which shares a client owns. The
   report also still needs official codes for each client's country and investor type.
 - **My proposals, not Alpaca features:** `risk_confirmed`, and the answer that carries the price range, the price steps
-  and the limits for buying and selling. Alpaca already says whether a stock can be bought in parts (`fractionable`), and for
-  stocks listed outside the US also the smallest number of shares (`lot_size`). It sends a price step only for crypto.
+  and the limits for buying and selling. Alpaca already says whether a stock can be bought in fractions
+  (`fractionable`), and for stocks listed outside the US also the smallest number of shares (`lot_size`). It sends a
+  price step only for crypto.
 
 ## Data
 
@@ -222,10 +225,9 @@ Electronics, SK hynix and EcoPro BM are their December 24, 2026 closing prices f
 [AlphaSquare](https://alphasquare.co.kr/home/stock-summary?code=005930), December 2026. There is no KRX data
 feed in this repository.
 
-## About
+## About this project
 
-I am a Stanford MBA student with more than eight years of experience in Korea's capital markets. This project uses
-public rules only and is not connected to KRX. I built it with Claude: I set the scope and checked the rules, and Claude
-wrote most of the code.
+This project uses public rules only and is not connected to KRX. I built it with Claude: I set the scope and checked the
+rules, and Claude wrote most of the code.
 
 This is a demo, not legal or investment advice. MIT license.

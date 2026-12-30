@@ -9,20 +9,20 @@ Draft, December 29, 2026. Part of the [launch plan for Korean stocks](1-korean-s
 
 ## Summary
 
-Alpaca does not have one order screen for everyone. Each partner designs its own, and most of those screens were built for
-US stocks. Such a screen will produce wrong orders for Korean stocks, because it lets a client enter things that are normal
-in the US and not allowed in Korea:
+Alpaca does not have one order screen for everyone. Each partner designs its own, and most of those screens were built
+for US stocks. Such a screen will produce wrong orders for Korean stocks, because it lets a client enter things that are
+normal in the US but not allowed in Korea:
 
-- a price in cents, although Korean prices move in fixed steps such as 100 KRW (about 7 US cents)
+- any price in whole cents, although Korean prices move in fixed steps such as 100 KRW (about 7 US cents)
 - a price far from yesterday's, although a Korean stock can move only 30% up or down in a day
 - more shares than foreigners may still buy, although Korean law limits foreign ownership of some companies
 
 This PRD proposes that Alpaca help its partners at two moments:
 
-1. **Before the order, Alpaca sends the rules.** The partner's app asks about one stock and gets one answer: which prices,
-   sizes and kinds of order work for it today. The app can then offer only those.
-2. **When the order arrives, Alpaca checks it.** Something may have changed since the client opened the screen. If the order
-   can no longer work, Alpaca says what is wrong and what would work instead.
+1. **Before the order, Alpaca sends the rules.** The partner's app asks about one stock and gets one answer: which
+   prices, sizes and order types work for it today. The app can then offer only those.
+2. **When the order arrives, Alpaca checks it.** Something may have changed since the client opened the screen. If the
+   order can no longer work, Alpaca says what is wrong and what would work instead.
 
 ## Example: one partner adds Samsung Electronics
 
@@ -40,16 +40,17 @@ range for every trading day. It asks again when a client opens the order screen.
 | Rule | Answer |
 |---|---|
 | Shares | Whole shares only, from 1 |
-| Price today | From 128,600 to 238,500 KRW, which is 30% below and above the day's starting point of 183,700 KRW |
+| Price today | From 128,600 to 238,500 KRW. This is 30% below and above the base price of 183,700 KRW, rounded to valid price steps. KRX sets the base price every morning, usually at yesterday's close |
 | Price step | 100 KRW, or 500 KRW once the price reaches 200,000 KRW |
-| Kind of order | Limit or market. The launch plan starts with limit orders only |
+| Order type | Limit or market. The launch plan starts with limit orders only |
 | How long an order lasts | Until the end of the day |
 
 The app's screen then lets the client enter only these values, so most clients never see an error.
 
-**The check matters when the market suddenly changes.** Suppose that at 11:00, KOSPI, the main Korean stock index, has been
-more than 8% below yesterday's close for one minute. The exchange then stops the whole market for 20 minutes. This stop is
-called a circuit breaker. A client who opened the order screen at 10:58 does not know about it and presses Buy at 11:05.
+**The check matters when the market suddenly changes.** Suppose that at 11:00, KOSPI, the main Korean stock index, has
+been at least 8% below yesterday's close for one minute. The exchange then stops the whole market for 20 minutes. This
+stop is called a circuit breaker. A client who opened the order screen at 10:58 does not know about it and presses Buy
+at 11:05.
 
 Alpaca does not send this order, because the exchange would refuse it. Instead, it tells the app what happened and when
 orders are accepted again. The app can then show: "The whole market has stopped. Orders open again at 11:20."
@@ -69,19 +70,19 @@ rules that most often break an order.
 |---|---|---|---|
 | Smallest number of shares | Less than one share is possible | Differs by stock. Alpaca sends the number as `lot_size` | 1 share |
 | Price step | One cent for a price of $1 or more. Alpaca's guide says how many decimals a price may have | Differs by price. **Alpaca's guide does not mention it** | Differs by price |
-| How far a price can move in a day | No fixed limit. A price band follows the last five minutes of trading | No fixed limit | 30% up or down from a starting point that is set every morning |
+| How far a price can move in a day | No fixed limit. A price band follows the last five minutes of trading | No fixed limit | 30% up or down from a base price that is set every morning |
 | Limits on foreign ownership | Not in Alpaca's guide | Not in Alpaca's guide | On some stocks |
 
 Four things follow from this comparison:
 
-- **Alpaca already sends price steps, but only for crypto.** Its data for each coin has a field called `price_increment`,
-  the smallest amount by which the price can move. I found no such field for stocks. Korean stocks need the same idea, with
-  a step that changes with the price.
-- **Alpaca already sends price bands, but only for US stocks.** Its live US data shows how high and how low each stock can
-  trade at the moment. Its live data for other markets does not, so a partner would have to find Korea's daily range
+- **Alpaca already sends price steps, but only for crypto.** Its data for each coin has a field called
+  `price_increment`, the smallest amount by which the price can move. I found no such field for stocks. Korean stocks
+  need the same idea, with a step that changes with the price.
+- **Alpaca already sends price bands, but only for US stocks.** Its live US data shows how high and how low each stock
+  can trade at the moment. Its live data for other markets does not, so a partner would have to find Korea's daily range
   somewhere else.
-- **Some wrong orders are caught only at the exchange today.** Alpaca's guide for Saudi Arabia says that two kinds of order,
-  `gtc` and `opg`, "are accepted and then rejected by the venue." A check before sending would catch them earlier.
+- **Some wrong orders are caught only at the exchange today.** Alpaca's guide for Saudi Arabia says that orders marked
+  `gtc` or `opg` "are accepted and then rejected by the venue." A check before sending would catch them earlier.
 - **Two markets can show whether partners really need this.** Hong Kong has price steps too, and Saudi Arabia, which
   Alpaca also plans to add, limits most stocks to a 10% move a day. If few orders are rejected there for these reasons,
   Korea may not need this data at launch. [The last section](#what-i-do-not-know-yet) says how I would check.
@@ -102,17 +103,18 @@ Anyone can repeat the test with [examples/paper_test.py](../examples/paper_test.
 This works well enough in the US, where a price step is almost always one cent. Four things would be harder in Korea:
 
 - **Alpaca names one mistake at a time.** In the last test, I corrected the price and was rejected again, this time for
-  `gtc`. An order with two mistakes needed three tries. An order made for the US can easily break three Korean rules at once.
+  `gtc`. An order with two mistakes needed three tries. An order made for the US can easily break three Korean rules at
+  once.
 - **Different mistakes have the same code.** An app has to read the English sentence to find out what to correct.
-- **The message says what is wrong, but not what would work.** In Korea the step depends on the price, so the client also
-  needs to see a price that works.
-- **A price far from the market is accepted.** An order for Samsung Electronics that far from the market would be outside the
-  day's range, and KRX would reject it.
+- **The message says what is wrong, but not what would work.** In Korea the step depends on the price, so the client
+  also needs to see a price that works.
+- **A price far from the market is accepted.** A Samsung Electronics order priced that far from the market would be
+  outside the day's range, and KRX would reject it.
 
 This was a paper account, so a real account may answer differently. It also has no stocks listed outside the US, so I could
 not see how Alpaca answers a wrong order for Hong Kong.
 
-## Would it be used again in the next market?
+## Would this design work in other markets?
 
 This work would pay off faster if it also served other markets. So I checked the design against two large Asian markets,
 Japan and Taiwan. Alpaca has not announced either of them. They are only a test of whether the design is too Korean.
@@ -123,9 +125,9 @@ Japan and Taiwan. Alpaca has not announced either of them. They are only a test 
 | Price step | Seven steps that depend on the price | Depends on the price, and is smaller for large companies | Six steps that depend on the price | `price_steps` |
 | How far a price can move in a day | 30% | A fixed number of yen that depends on the price, such as 500 yen for a stock at 2,000 yen | 10% | `price_low`, `price_high` |
 
-**The same fields would work in all three markets, and mostly the numbers change.** A partner that builds its order screen
-for Korea could use it for Japan or Taiwan with few changes, because the screen reads the rules and does not contain them.
-That is one more reason to send the rules as data and not only describe them in a guide.
+**The same fields would work in all three markets. Mostly, only the numbers change.** A partner that builds its order
+screen for Korea could use it for Japan or Taiwan with few changes, because the screen reads the rules and does not
+contain them. That is one more reason to send the rules as data and not only describe them in a guide.
 
 **Other parts would have to be done again for each market,** such as the warning labels and the rules for the omnibus account.
 I would keep them in a separate part of the code, so that the next market does not have to carry Korea's version.
@@ -158,7 +160,7 @@ ordinary client has no way back, so the check has to happen before the order lea
 
 | # | Requirement | Done when |
 |---|---|---|
-| 1 | **Send the rules before the order.** The answer covers the smallest number of shares, the price steps, today's price range, the kinds of order, how long an order may last, how many shares foreigners may still buy, and whether the stock is trading now | A screen that follows the answer never sends an order that breaks a rule known at that moment |
+| 1 | **Send the rules before the order.** The answer covers the smallest number of shares, the price steps, today's price range, the order types, how long an order may last, how many shares foreigners may still buy, and whether the stock is trading now | A screen that follows the answer never sends an order that breaks a rule known at that moment |
 | 2 | **Explain every rejection.** Keep Alpaca's usual `code` and `message`, and add a list of everything that is wrong | An order with five problems can be fixed in one try |
 | 3 | **Suggest only safe fixes.** A suggestion never has a worse price or a larger size | The client confirms every change |
 | 4 | **Check waiting orders again.** An order sent in the evening waits until the market opens. By then, the price range is new, and the stock may have been halted | No order leaves with yesterday's rules |

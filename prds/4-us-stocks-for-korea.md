@@ -14,10 +14,9 @@ The other documents here are about foreigners who trade Korean stocks. This one 
 investors own a lot of US stocks, about $197 billion in September 2026. They trade through a Korean broker, and that broker
 passes the orders to a US broker, because it usually has no direct access to US exchanges.
 
-This chain broke in October 2025. One US broker had an outage, and at least five Korean brokers could not process some of
-their orders at the same moment.
-Since then, Korea's financial regulator has pushed Korean brokers to spread their orders over more than one US broker. That
-is an opening for Alpaca.
+This chain broke in October 2025. One US broker had an outage. At least five Korean brokers were hit at once and could
+not process some of their orders. Since then, Korea's financial regulator has pushed Korean brokers to spread their
+orders over more than one US broker. That is an opening for Alpaca.
 
 **My recommendation is to become the second US broker for mid-sized Korean firms, and to sell only the execution of
 orders.** Alpaca's full platform, where it also holds the clients' accounts and shares, does not fit, because Korean rules
@@ -31,8 +30,8 @@ was filled. Today, its partners cannot see that in full.
 ## The night it went wrong
 
 On October 8, 2025, the US market had just opened. It was late evening in Korea, when many investors there trade US
-stocks. Then DriveWealth, a US broker that serves many foreign firms, had an outage. At least five Korean brokers, Daishin
-among them, could not process some of their orders at the same moment. Some clients could not even cancel.
+stocks. Then DriveWealth, a US broker that serves many foreign firms, had an outage. At least five Korean brokers were
+hit at once, Daishin among them. They could not process some of their orders, and some clients could not even cancel.
 
 The firms that also worked with another US broker moved their orders there within about ten minutes. So having a backup
 helped.
@@ -43,12 +42,12 @@ that one had gone down, almost nothing would have been left.
 
 ## Why now
 
-- **The regulator is asking for it.** In June 2026, the FSS told Korean brokers to judge their US brokers on the stability
-  of their systems, their finances and their ability to keep working in a crisis. In August, it suggested using the results
-  to decide how to share out orders.
-- **US exchanges now trade during the Korean day.** On December 6, 2026, Nasdaq, NYSE Arca and three other exchanges started
-  overnight trading. In winter, those hours are 11:00 to 18:00 in Seoul. Before that, only alternative trading systems
-  (ATSs), which are private trading venues, were open at that time.
+- **The regulator is asking for it.** In June 2026, the FSS told Korean brokers to judge their US brokers on the
+  stability of their systems, their finances and their ability to keep working in a crisis. In August, it suggested
+  using the results to decide how to split orders among those brokers.
+- **US exchanges now trade during the Korean day.** On December 6, 2026, Nasdaq, NYSE Arca and three other exchanges
+  started overnight trading. In winter, those hours are 11:00 to 18:00 in Seoul. Before that, only alternative trading
+  systems (ATSs), which are private trading venues, were open at that time.
 - **There is a first customer to talk to.** Daishin was hit by the outage, and its memorandum with Alpaca covers US
   stocks for Koreans as well as Korean stocks for foreigners. A second one may follow. On December 29, 2026, Alpaca and
   Dunamu, which runs the Korean crypto exchange Upbit, agreed to explore US stock trading for Koreans. The announcement
@@ -84,7 +83,7 @@ then.
 | 11:00-18:00 | Open | Open | Whether an order was filled on an exchange or on an ATS |
 | 18:00-10:00 | Open | Less important | Nothing special. This is the usual US trading day, with its early and late sessions |
 
-Korea has no summer time, so from March to November every row moves one hour earlier.
+Korea does not use daylight saving time, so from March to November every row moves one hour earlier.
 
 The first row is where two routes can turn out to be one. In August 2024, a large ATS called Blue Ocean cancelled a
 great number of Korean orders on a single day. If two US brokers both send their orders to Blue Ocean during this hour,
@@ -128,8 +127,8 @@ has to help reverse them.
 ### Not part of this product
 
 Alpaca would not deal with Korean investors themselves or advertise in Korea. It would also leave currency exchange,
-safekeeping of shares, tax and fractional shares to the Korean broker, which does all of these today. This is also the safer
-choice: if Alpaca approached investors in Korea directly, it might need a Korean licence.
+safekeeping of shares, tax and fractional shares to the Korean broker, which does all of these today. This is also the
+safer choice: if Alpaca approached investors in Korea directly, it might need a Korean license.
 
 ## How to tell if it works
 
@@ -149,19 +148,19 @@ The steps go from the one that could end the project to the one that brings reve
 | Step | Finished when | Stop if |
 |---|---|---|
 | 1. Agree with KSD's custodian on how to settle | One test trade settles against payment | There is no agreement after 60 days. Nothing else can work without it |
-| 2. Connect one Korean broker | Every kind of order works in every session | |
+| 2. Connect one Korean broker | Every order type works in every session | |
 | 3. Take a small share of its normal orders for one month | Every trade was confirmed on time | |
 | 4. Run two drills: a switch and a reversal | Both work, with the broker's compliance team watching | One of them fails twice |
 | 5. Move to a larger share, agreed with the broker | The broker signs a one-year agreement | The broker does not want to go above the small share. It then wants a name on a list and not a real second route |
 
 ## Risks
 
-- **Large Korean brokers may build their own US broker.** Toss, for example, already has one in its group. So Alpaca should
-  sell to firms that would rather buy this service than build it.
-- **Competitors may cut prices.** Execution alone is easy to compare on price. The venue report and the drills are harder to
-  copy.
-- **Alpaca could become the next single point of failure.** If five Korean firms rely on Alpaca, one failure at Alpaca hits all
-  five. I would set a limit on how much each Korean broker may depend on Alpaca, and tell them the reason.
+- **Large Korean brokers may build their own US broker.** Toss, a Korean finance app, already has one in its group. So
+  Alpaca should sell to firms that would rather buy this service than build it.
+- **Competitors may cut prices.** Execution alone is easy to compare on price. The venue report and the drills are
+  harder to copy.
+- **Alpaca could become the next single point of failure.** If five Korean firms rely on Alpaca, one failure at Alpaca
+  hits all five. I would set a limit on how much each Korean broker may depend on Alpaca, and tell them the reason.
 
 ## What I have not confirmed
 

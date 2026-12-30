@@ -30,9 +30,10 @@ Kong, can be used again. Three parts need new work, because Korea differs from t
 **I suggest a small start:** one partner, limit orders that last one day, and regular trading hours only. Everything else
 brings extra Korean rules, so it can follow once the basics work.
 
-**The choice of stocks can be wide from the first day.** Interactive Brokers and Futu each opened with more than 2,700
-Korean securities, which is about the whole market. The order rules here already cover stocks with a warning or a limit on
-foreign owners, so small companies do not have to wait.
+**The choice of stocks can be wide from the first day.** Two brokers that already offer Korea, Interactive Brokers and
+Futu, each opened with more than 2,700 Korean securities, which is about the whole market. The [order
+rules](2-order-rules.md) already cover stocks that carry a warning or limit foreign ownership, so small companies do not
+have to wait.
 
 *This plan covers one of the three businesses in the [Korea plan](../docs/KOREA_PLAN.md). The other two have their own
 documents: [Korean investors who trade US stocks](4-us-stocks-for-korea.md) and [foreign investors who trade Korean index
@@ -47,9 +48,10 @@ options](5-kospi-200-options.md).*
 - **A Korean rule changed in January 2026.** Until then, a foreign firm could open an omnibus account only if it was a
   subsidiary or a major shareholder of a Korean financial firm. Now any foreign securities firm can open one, so Alpaca
   can too.
-- **Other global brokers have started, and their clients trade a lot.** Interactive Brokers went live with Samsung Securities in May
-  2026. Futu followed in July and Webull in November. By mid-November, clients of Interactive Brokers had traded about
-  60 trillion KRW (about $45 billion) through Samsung's omnibus account.
+- **Other global brokers have started, and their clients trade a lot.** Interactive Brokers went live in May 2026 with
+  Samsung Securities, a Korean broker. Futu followed in July and Webull in November. By mid-November, clients of
+  Interactive Brokers had traded about 60 trillion KRW (about $45 billion) through the omnibus account at Samsung
+  Securities.
 - **It gives partners a reason to stay.** These brokers offer Korea to their own clients. Alpaca can reach more than 300
   partners in over 60 countries, and a partner that gets US, European and Asian stocks through one connection has less
   reason to add a second provider. Webull shows that a firm may not wait: its logo is on Alpaca's [Broker API
@@ -102,9 +104,9 @@ The first choice is how to reach the exchange.
 
 | Way to reach KRX | For | Against | Choice |
 |---|---|---|---|
-| Become a member of KRX | Full control | Needs a Korean licence, at least 10 billion KRW (about $7.5 million) of capital, and its own staff and systems | No |
-| Go through another global broker that already offers Korea | Little to set up | That broker would see the orders and set the price | No |
-| **Go through a Korean broker, with one omnibus account** | No Korean licence is needed. The Korean broker checks the one that Alpaca holds at home, such as its record at FINRA | Alpaca depends on the Korean broker's systems | **Yes** |
+| Become a member of KRX | Full control | Needs a Korean license, at least 10 billion KRW (about $7.5 million) of capital, and its own staff and systems | No |
+| Go through another global broker that already offers Korea | Little to set up | That broker would see every order and decide what to charge | No |
+| **Go through a Korean broker, with one omnibus account** | No Korean license is needed. The Korean broker checks that Alpaca is licensed at home, for example in its FINRA record | Alpaca depends on the Korean broker's systems | **Yes** |
 
 The Korean broker provides the account, but partners need more than that. I would build the parts that only Alpaca can
 do well, and buy the rest.
@@ -115,7 +117,7 @@ do well, and buy the rest.
 | Reports on clients' trades | Compares Alpaca's records with the Korean broker's every day, then drafts the quarterly report | **Build.** The records of all partners' clients come together only at Alpaca. See the [client reports PRD](3-client-reports.md), with working code |
 | Balances in won | Shows partners how much a client can spend on Korean stocks | **Build.** Alpaca already does this for its other global stocks, in euros, pounds, Hong Kong dollars and riyals. Its guide does not list won yet |
 | Account and money | Holds the shares, changes dollars into won and settles the trades | **Buy** from the Korean broker and a custodian bank |
-| Prices | Lets partners show KRX prices | **Buy.** This needs a licence for KRX's data |
+| Price data | Lets partners show KRX prices | **Buy.** This needs a license for KRX's data |
 
 ## Who can use it at launch
 
@@ -156,9 +158,8 @@ after an unpaid buy, because that measure follows Alpaca to every account it has
 
 ## The shared account also costs clients some dividend tax
 
-Korea takes a tax from every dividend before the money leaves the country. For a foreign investor, it is 22%. Many
-countries have a tax treaty with Korea that lowers this. A small investor in Singapore, for example, should pay no more than
-15%.
+Korea taxes every dividend before the money leaves the country. The rate for a foreign investor is 22%. Many countries
+have a tax treaty with Korea that lowers it. A small investor in Singapore, for example, should pay no more than 15%.
 
 **An omnibus account cannot use the lower rate right away.** The [official
 guidelines](../docs/RULES.md#foreign-investors-in-korea) say that the full rate is taken first, because the account is in
@@ -177,14 +178,14 @@ will contact support. Claiming the difference back for all clients at once could
 
 ## Launch steps
 
-A partner should come in only after the account, the prices, the order rules and the report all work. Steps 2, 3 and 4
-do not depend on each other, so they can run at the same time.
+A partner should come in only after the account, the price data, the order rules and the report all work. Steps 2, 3 and
+4 do not depend on each other, so they can run at the same time.
 
 | # | Step | Can start after | Finished when |
 |---|---|---|---|
 | 1 | Sign a contract with one Korean broker | | The contract says how to answer regulators, who checks the clients, and what happens to the other clients if one breaks a rule |
 | 2 | Open the accounts and arrange payment in won | 1 | A test payment in won arrives before settlement day |
-| 3 | Get a licence for KRX prices | | Partners are allowed to show them |
+| 3 | Get a license for KRX prices | | Partners are allowed to show them |
 | 4 | Build the order rules and test them next to the Korean broker's own system | The broker sends its technical guide | Both systems give the same answer to every test order |
 | 5 | Practice the quarterly report | 2 and 4 | The Korean broker accepts a practice report |
 | 6 | Run a pilot with one partner | 1 to 5 | No wrong order got through, and every difference in the records has an explanation |
@@ -197,11 +198,11 @@ mean a launch around April 2027.
 **What comes later:** Nextrade (see below), KRX's evening session (the After-Market), exchange-traded funds once Korean
 rules allow them in an omnibus account, and short selling through separate accounts.
 
-**Parts of a share are the feature that clients may ask for first.** One share of SK hynix costs about 1.2 million KRW (about
-$880), which is too much for many app users. Alpaca already offers parts of a share in Germany and has announced them for
-Hong Kong. Korea is harder, because its law treats a share as one piece. Korean brokers solve this with a trust that holds
-the share and issues certificates for its parts. I do not know whether an omnibus account could work the same way, so I
-would ask the Korean broker early.
+**Fractional shares are the feature that clients may ask for first.** One share of SK hynix costs about 1.2 million KRW
+(about $880), which is too much for many app users. Alpaca already offers fractional shares in Germany and has announced
+them for Hong Kong. Korea is harder, because its law treats a share as one piece. Korean brokers solve this with a trust
+that holds the share and issues certificates for its parts. I do not know whether an omnibus account could work the same
+way, so I would ask the Korean broker early.
 
 ### Start with KRX, then add Nextrade
 
@@ -227,9 +228,9 @@ clients will trade, and which partners should go first.
 | How much will clients trade? | **Good signs:** clients of Interactive Brokers traded about 60 trillion KRW in the first six and a half months, and Samsung Securities says that they kept buying while foreign investors as a whole sold. **Bad sign:** from January to November 2026, foreign investors as a whole sold about 260 trillion KRW (about $195 billion) more Korean stock than they bought | Ask partners how many of their clients asked for Korean stocks in the last 90 days |
 | Which partner should go first, and what does it need? | Nothing public | Ask the partners that are interested what they need on the first day, and what would stop them |
 
-**I would ask while the build is under way.** The answers would change the order of the work, and not the decision to do it.
-The partner that is ready first would join the pilot. If many partners need the same thing, such as parts of a share, I
-would move it up.
+**I would ask while the build is under way.** The answers would change the order of the work, and not the decision to do
+it. The partner that is ready first would join the pilot. If many partners need the same thing, such as fractional
+shares, I would move it up.
 
 ## How to tell if it works
 

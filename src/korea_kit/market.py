@@ -10,7 +10,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 from enum import Enum
 
-KST = timezone(timedelta(hours=9), "KST")  # Korea has no summer time
+KST = timezone(timedelta(hours=9), "KST")  # Korea does not use daylight saving time
 
 # (price is below, tick size) in KRW. In force since 2023-01-25. Stocks only: ETFs differ.
 TICK_BANDS: tuple[tuple[int | None, int], ...] = (
@@ -78,7 +78,7 @@ def max_order_qty(base_price: int, listed_shares: int) -> int:
         top, bottom = 1_000_000_000, base_price  # 1 billion KRW worth
     else:
         top, bottom = listed_shares * 5, 100  # 5% of the company
-    return -(-top // bottom)  # part of a share is rounded up
+    return -(-top // bottom)  # rounded up to a whole share
 
 
 # --- Calendar -------------------------------------------------------------------------------

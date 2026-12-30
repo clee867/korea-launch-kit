@@ -25,7 +25,7 @@ TESTS: list[tuple[str, dict[str, str]]] = [
     ("A valid order", {}),
     ("A price far from the market", {"limit_price": "1.00"}),
     ("A price below one cent", {"limit_price": "150.001"}),
-    ("Part of a share, gtc", {"qty": "1.5", "time_in_force": "gtc"}),
+    ("A fraction of a share, gtc", {"qty": "1.5", "time_in_force": "gtc"}),
     ("Both mistakes", {"qty": "1.5", "time_in_force": "gtc", "limit_price": "150.001"}),
     ("Both mistakes, price fixed", {"qty": "1.5", "time_in_force": "gtc"}),
     ("Both mistakes, all fixed", {"qty": "1.5"}),

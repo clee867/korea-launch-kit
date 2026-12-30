@@ -1,7 +1,8 @@
 # Korean stocks in five minutes
 
 This page is for a reader who knows how US brokerage works but has never dealt with Korea. The other pages in this
-repository use the ideas and words explained here, so it is a good place to start.
+repository use the ideas and words explained here, so it is a good place to start. On all of them, "foreign" means from
+outside Korea, so a US investor counts as a foreign investor.
 
 Prices are in Korean won (KRW). On December 28, 2026, one US dollar was worth about 1,340 KRW, so 1,000 KRW is about
 75 US cents. All dollar figures here use that rate. Sources are in [RULES.md](RULES.md#used-in-the-basics-page).
@@ -34,8 +35,8 @@ flowchart LR
 ```
 
 Normally, Mia would also need an account in her own name at that Korean broker. An **omnibus account** removes this
-step. The Korean broker opens one account in Alpaca's name, and the trades of all Alpaca's foreign clients go through
-it. Alpaca keeps its own list of which shares belong to whom.
+step. The Korean broker opens one account in Alpaca's name, and the trades of all Alpaca's clients outside Korea go
+through it. Alpaca keeps its own list of which shares belong to whom.
 
 Alpaca already knows this idea from OmniSub, its omnibus account for US stocks. The difference is that in Korea the
 shared account sits at another company, in another country. Three things follow from that, and most of this repository
@@ -56,11 +57,12 @@ closing price.
 Take Samsung Electronics on December 28, 2026. Its base price was 183,700 KRW, or about $137.
 
 - **The daily range.** On that day, the stock could not trade more than 30% above or below its base price. So the lowest
-  possible price was 128,600 KRW and the highest was 238,500 KRW. An order outside this range is rejected. The US has
-  no fixed limit for the day. Its price bands move with the last five minutes of trading.
-- **The price step.** Prices move in fixed steps, and the step grows with the price. From 50,000 to 200,000 KRW, the step
-  is 100 KRW, or about 7 cents. From 200,000 KRW it is 500 KRW. So 183,700 and 183,800 are valid prices, but 183,750
-  is not. This is the same idea as the one-cent tick in the US, with a tick that depends on the price.
+  possible price was 128,600 KRW and the highest was 238,500 KRW, after rounding to valid price steps. An order outside
+  this range is rejected. The US has no fixed limit for the day. Its price bands move with the last five minutes of
+  trading.
+- **The price step.** Prices move in fixed steps, and the step grows with the price. From 50,000 to 200,000 KRW, the
+  step is 100 KRW, or about 7 cents. From 200,000 KRW it is 500 KRW. So 183,700 and 183,800 are valid prices, but
+  183,750 is not. This is the same idea as the one-cent tick in the US, with a tick that depends on the price.
 
 Two more habits from US trading do not work in Korea. Shares cannot be split into fractions, and an order always ends
 with the day, so there is no good-till-cancelled order.
@@ -102,7 +104,7 @@ its clients will not know.
 |---|---|
 | **Watchlist** (official name: administrative issue) | The company failed one of the requirements for staying listed. If it does not fix the problem in time, KRX removes the stock. The table below shows the main cases |
 | **Market alert,** levels 1 to 3 | KRX sees something unusual in the trading, often a very fast rise. At levels 2 and 3, a buyer has to pay in full before the order |
-| **Liquidation trading** | KRX has decided to remove the stock. Holders get seven last trading days to sell. The usual ±30% limit on the day's price does not apply on any of the seven days, so the price can fall or rise by any amount. Orders fill together every 30 minutes, not one by one |
+| **Liquidation trading** | KRX has decided to remove the stock. Shareholders get seven final trading days to sell. The usual ±30% limit on the day's price does not apply on any of the seven days, so the price can fall or rise by any amount. Orders fill together every 30 minutes, not one by one |
 | **First day after an IPO** | The price can move between 60% and 400% of the offer price, which is -40% to +300%. This is much wider than the usual ±30% |
 
 **When does a stock on the watchlist get removed?** It depends on why the stock is on the list. These are common cases:
@@ -140,8 +142,8 @@ few rules apply only to them.
 - **A dividend is taxed before it is paid.** For foreign investors, the rate is 22%, or less under a tax treaty. In an
   omnibus account, the full 22% is taken first, and the difference has to be claimed back.
 - **The Korean day is the American evening and night.** Regular trading runs from 09:00 to 15:30 in Seoul. In the US, it
-  starts on the day before, so Monday's trading in Seoul begins on Sunday. Korea has no summer time, so the US hours
-  depend on the season:
+  starts on the day before, so Monday's trading in Seoul begins on Sunday. Korea does not use daylight saving time, so
+  the US hours depend on the season:
 
 | | New York | California |
 |---|---|---|

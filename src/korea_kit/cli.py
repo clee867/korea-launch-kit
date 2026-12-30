@@ -154,7 +154,7 @@ _SCREENS = (
 _SCENARIOS: tuple[tuple[str, str, dict[str, Any]], ...] = (
     ("A valid order", "2026-12-28T10:30+09:00", {}),
     (
-        "US habits: cents, part of a share, good-till-cancelled",
+        "US habits: decimals, a fraction of a share, good-till-cancelled",
         "2026-12-28T10:30+09:00",
         {"limit_price": "183750.55", "qty": "1.5", "time_in_force": "gtc"},
     ),

@@ -320,7 +320,7 @@ def _check_form(order: dict[str, Any]) -> list[Issue]:
                 Issue(
                     "FRACTIONAL_QTY",
                     "qty",
-                    f"KRX trades whole shares. {qty} shares is not possible.",
+                    f"KRX trades only whole shares, so {qty} shares will not work.",
                     "lots",
                     {"qty": str(whole)} if whole else None,
                 )
@@ -472,7 +472,7 @@ def price_range(security: Security) -> tuple[int, int, str] | None:
     if "FIRST_DAY" in security.risk_flags:
         basis = f"60% to 400% of the offer price of {security.base_price:,}"
         return *first_day_limits(security.base_price), basis
-    basis = f"30% around the base price of {security.base_price:,}"
+    basis = f"30% above or below the base price of {security.base_price:,}"
     return *price_limits(security.base_price), basis
 
 

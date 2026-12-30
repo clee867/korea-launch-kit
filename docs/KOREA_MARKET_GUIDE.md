@@ -14,16 +14,16 @@ guide](https://docs.alpaca.markets/us/docs/global-stocks).
 
 Korean stocks trade on the Korea Exchange (KRX), and its rules differ from those in the US. Five differences matter most:
 
-1. **Prices move in fixed steps.** For a stock that costs between 50,000 and 200,000 KRW, the step is 100 KRW, or about 7 US
-   cents. The exchange rejects any price in between.
-2. **Every stock has a price range for the day.** KRX sets a starting point each morning, called the base price. The stock
-   cannot trade more than 30% above or below it on that day.
-3. **Trading often stops for a short time.** When a stock's price moves fast, KRX pauses it for two minutes. From January to
-   October 2026, this happened about 264 times per trading day across the market.
+1. **Prices move in fixed steps.** For a stock that costs between 50,000 and 200,000 KRW, the step is 100 KRW, or about
+   7 US cents. The exchange rejects any price in between.
+2. **Every stock has a price range for the day.** KRX sets a base price each morning, usually yesterday's close. The
+   stock cannot trade more than 30% above or below it on that day.
+3. **Trading often stops for a short time.** When a stock's price moves fast, KRX pauses it for two minutes. From
+   January to October 2026, this happened about 264 times per trading day across the market.
 4. **Some companies limit foreign ownership.** Korean law sets a cap for industries such as telecoms and airlines. If an
    order would take foreign ownership above the cap, the whole order is rejected.
-5. **Regulators see each client's trades.** All of Alpaca's clients share one account at a Korean broker. So that regulators
-   still know who traded, Alpaca reports each client's trades after every quarter.
+5. **Regulators see each client's trades.** All of Alpaca's clients share one account at a Korean broker. So that
+   regulators still know who traded, Alpaca reports each client's trades after every quarter.
 
 ## 2. The market at a glance
 
@@ -66,7 +66,7 @@ the client.
 
 | Field | Why Korea needs it |
 |---|---|
-| `investor_type` | It must be `INDIVIDUAL`, `COMPANY` or `FUND`. Korea does not let pension funds and similar investors use a shared account |
+| `investor_type` | It must be `INDIVIDUAL`, `CORPORATE` or `FUND`. Korea does not let pension funds and similar investors use a shared account |
 | `country` | It goes into the quarterly report |
 | `regulator_disclosure_consent` | A Korean regulator may ask who a client is, so the client has to agree to this first. Without the consent, orders are rejected |
 
@@ -93,7 +93,7 @@ keeps it and sends it when the next trading day begins.
 | After-Market | 16:00-20:00 | 02:00-06:00 | `post` | Queued for the next day. Not open at launch |
 | Closed | 20:00-08:30 | 06:00-18:30 | `closed` | Queued for the next day |
 
-Korea has no summer time, so the New York times move by one hour when the US clock changes.
+Korea does not use daylight saving time, so the New York times move by one hour when the US clock changes.
 
 Two unusual dates are good tests for your app. KRX is closed on December 31, 2026, and on January 4, 2027, the first trading
 day of the year, it opens one hour late, at 10:00.
@@ -139,12 +139,12 @@ accepts. At launch, the lists would hold only `limit` and `day`.
 |---|---|---|
 | `lot_size`, `fractionable` | The smallest order is one whole share | Use a share counter that moves by 1 |
 | `max_order_qty` | The largest number of shares KRX takes in one order. The Korean broker splits a larger order into several | Nothing for most clients. Tell a client with a very large order that it may fill in parts |
-| `order_types` | The kinds of order this stock takes now | Hide "market" when the list has only `limit` |
+| `order_types` | The order types this stock takes now | Hide "market" when the list has only `limit` |
 | `price_low`, `price_high` | Today's price range. Both are `null` when the order would wait until tomorrow, because tomorrow's range does not exist yet | Do not let the client pick a price outside the range |
 | `price_steps` | The price step, and the price from which it applies | Make the plus and minus buttons move by 100 KRW, and by 500 KRW from 200,000 KRW |
 | `time_in_force` | How long an order may last | Do not offer "until cancelled" |
 | `buy.max_qty` | How many shares foreigners may still buy before a legal cap is reached. `null` when the company has no cap | Do not let the client enter more shares than this |
-| `buy.blocked_by`, `sell.blocked_by` | Why the stock cannot be bought or sold now, for example because trading is halted | Turn the button grey and show the reason |
+| `buy.blocked_by`, `sell.blocked_by` | Why the stock cannot be bought or sold now, for example because trading is halted | Gray out the button and show the reason |
 | `buy.needs_confirmation` | The stock is so risky that the client has to confirm first | Show a warning before the buy. See [risky stocks](#10-risky-stocks) |
 
 Ask again just before the client confirms, because trading can stop at any moment. For the same reason, Alpaca still checks
@@ -212,9 +212,9 @@ A good screen prevents most mistakes, but not all. The market can change after t
 may send an order without any screen.
 
 Today, Alpaca's order guide shows an error with one code and one message. For Korea, I propose to add two fields:
-`problems`, a list of everything that is wrong, and `suggested_order`, an order that would work. The next order shows why.
-It has three habits from US trading, a fraction of a share, a price in cents and good-till-cancelled (`gtc`), and Korea
-allows none of them:
+`problems`, a list of everything that is wrong, and `suggested_order`, an order that would work. The next order shows
+why. It has three habits from US trading, a fraction of a share, a price with decimals and good-till-cancelled (`gtc`),
+and Korea allows none of them:
 
 ```json
 {
@@ -237,7 +237,7 @@ The answer names all three problems at once and suggests a valid order, so the a
     {
       "code": "FRACTIONAL_QTY",
       "field": "qty",
-      "message": "KRX trades whole shares. 1.5 shares is not possible.",
+      "message": "KRX trades only whole shares, so 1.5 shares will not work.",
       "fix": { "qty": "1" }
     },
     {
@@ -298,7 +298,7 @@ labels, the client also has to agree to a buy by sending `risk_confirmed: true`.
 | Flag (proposed) | Meaning | Does a buy need `risk_confirmed: true`? |
 |---|---|---|
 | `FIRST_DAY` | The first trading day after an IPO. The price can move from -40% to +300% of the offer price, not the usual ±30% | Yes |
-| `LIQUIDATION` | KRX is about to remove the stock from the market. It trades for seven last days, and the ±30% limit does not apply on any of them | Yes |
+| `LIQUIDATION` | KRX is about to remove the stock from the market. It trades for seven final days, and the ±30% limit does not apply on any of them | Yes |
 | `ADMINISTRATIVE_ISSUE` | The stock is on KRX's watchlist, because the company failed a requirement for staying listed. KRX removes it if the company does not fix the problem in time. See [the main cases](KOREA_BASICS.md#5-stocks-that-carry-a-warning) | No |
 | `ATTENTION_ISSUE` | KOSDAQ lists the company as one with weak finances or weak internal controls | No |
 | `INVESTMENT_CAUTION`, `INVESTMENT_WARNING`, `INVESTMENT_RISK` | KRX sees unusual trading in the stock, such as a very fast rise. These are levels 1 to 3 of its market alert | No |
@@ -379,7 +379,7 @@ checker](../src/korea_kit/orders.py) in this repository already returns each one
 
 ## 14. Questions partners will ask
 
-**Can our clients buy part of a share?** No. KRX trades only whole shares.
+**Can our clients buy fractional shares?** No. KRX trades only whole shares.
 
 **Can an order stay open until it fills?** Not at the exchange, because every Korean order ends with the day. Your app can
 keep the client's wish and send a new `day` order each morning. If it does, tell the client.
