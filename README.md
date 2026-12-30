@@ -112,8 +112,8 @@ REJECTED
 SUGGESTED FIX  qty=1, limit_price=183700, time_in_force=day
 ```
 
-**For comparison, this is how Alpaca answers a US order today.** I sent an order with two mistakes to an Alpaca paper
-account, which uses no real money. Alpaca names one mistake at a time, so the order needed three tries:
+**For comparison, this is how Alpaca answers a US order today.** On December 29, 2026, I sent an order with two mistakes to
+an Alpaca paper account, which uses no real money. Alpaca named one mistake at a time, so the order needed three tries:
 
 ```
 buy 1.5 AAPL @ 150.001 gtc   REJECTED  invalid limit_price 150.001. sub-penny increment does not fulfill ...
@@ -126,7 +126,7 @@ The PRD shows [the full test and what it means for Korea](prds/order-rules.md#wh
 **At the end of the quarter.** The tool compares two lists: the shares that Alpaca's records say its clients own, and
 the shares that the Korean broker holds in the shared account. Here they differ by 3 shares of SK hynix, a chip maker
 with the code `000660`. The tool finds the trade behind the difference and holds back the report until someone has
-assigned those shares to a client.
+assigned those shares to a client. All of these trades are made up.
 
 ```
 Holdings on 2026-12-31 (settled shares)
@@ -139,6 +139,12 @@ OPEN ITEM  2026-12-16 000660:XKRX buy: clients 5, omnibus 8
            traded in the omnibus account but not assigned to a client
 REPORT ON HOLD  Fix the open items first.
 ```
+
+The open item comes from two files. For December 16, the [client
+records](data/2026-q4-first-run/client_trades.csv) show a buy of 5 shares of SK hynix (`T-1204`), and the [trades in the
+shared account](data/2026-q4-first-run/omnibus_trades.csv) show 8 (`K-007`). The [corrected client
+records](data/2026-q4-corrected/client_trades.csv) add the missing trade of 3 shares (`T-1205`), and then the report comes
+out.
 
 The 25 and 40 shares in the last column are not a problem. They were traded on December 29 and 30. In Korea, shares
 arrive two trading days after the trade, and the market is closed on December 31 and January 1. So these shares arrive
@@ -154,9 +160,11 @@ in January.
 - **An order that waits overnight is checked again.** KRX sets a new price range for every stock each morning, so a
   price that is valid today may not be valid tomorrow. The tool lists what has to be checked again when the market
   opens.
-- **A risky stock can still be traded, but with a warning.** A buy of the two riskiest kinds, a stock on its first
-  trading day or in its last days on the market, needs `risk_confirmed: true`. The tool never fills that in for an AI
-  agent.
+- **A risky stock can still be traded, but with a warning.** For the two riskiest kinds, a warning is not enough: a stock
+  on its first trading day, and a stock in its last days on the market. Before buying one, the client has to agree, for
+  example by ticking "I understand the risk" in the app. The app then adds this answer to the order as
+  `risk_confirmed: true`. Without it, the tool rejects the order. The tool never adds it for an AI agent, because a person
+  has to agree.
 - **No report while something is unexplained.** The tool also refuses client files that contain a real name or a
   passport number, and clients who may not use the shared account, such as pension funds.
 
@@ -198,8 +206,8 @@ Tests: `pip install -e ".[dev]" && pytest`
 - **Not checked by the tools:** short sales, because the order checker does not know which shares a client owns. The
   report also still needs official codes for each client's country and investor type.
 - **My proposals, not Alpaca features:** `risk_confirmed`, and the answer that carries the price range, the price steps
-  and the limits for buying and selling. Alpaca already sends `lot_size` and `fractionable` for stocks. It sends a price
-  step only for crypto.
+  and the limits for buying and selling. Alpaca already says whether a stock can be bought in parts (`fractionable`), and for
+  stocks outside the US also the smallest number of shares (`lot_size`). It sends a price step only for crypto.
 
 ## Data
 
