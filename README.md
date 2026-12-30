@@ -157,8 +157,8 @@ Tests: `pip install -e ".[dev]" && pytest`
 ## Limits
 
 - **No real orders in Korea.** Korean orders are simulated, and nothing is sent to KRX or to a Korean broker. US orders
-  go only to Alpaca's paper trading, which uses no real money. I have tested that part against a local stand-in, not
-  against a real paper account yet.
+  go only to Alpaca's paper trading, which uses no real money. I tested this with an Alpaca paper account on December 29,
+  2026. Alpaca accepted a valid order and rejected one with a wrong price.
 - **No live data.** Trading stops and warning labels come from sample files, and the calendar ends on January 29, 2027.
   After that date, the tool rejects orders instead of guessing.
 - **No partner interviews.** The PRDs say which parts are my guess and how to test them.

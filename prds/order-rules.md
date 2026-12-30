@@ -86,6 +86,11 @@ Four things follow from this comparison:
   Alpaca also plans to add, limits most stocks to a 10% move a day. If few orders are rejected there for these reasons,
   Korea may not need this data at launch. [The last section](#what-i-do-not-know-yet) says how I would check.
 
+**Alpaca's US error says what is wrong, but not what would work.** On December 29, 2026, I sent an order for one Apple share
+at $150.001 to an Alpaca paper account. Alpaca rejected it with this message: "invalid limit_price 150.001. sub-penny
+increment does not fulfill minimum pricing criteria." In the US this is enough, because the step is almost always one cent.
+In Korea the step depends on the price, so the client also needs to see a price that works.
+
 ## Options I considered
 
 There were two choices to make: how to prevent wrong orders, and what to do when one still arrives.
