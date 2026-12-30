@@ -327,6 +327,9 @@ A sell never needs a confirmation, because a client must always be able to get o
 - **Dividends.** To receive a dividend, a client has to buy the stock at least two trading days before the record date, the
   day on which the company checks who its shareholders are. The ex-date, the first day on which a buyer no longer gets the
   dividend, is therefore one trading day before the record date. In the US, the two dates are the same day.
+- **Tax on dividends.** Korea takes 22% before the dividend is paid out. A tax treaty may give your client a lower rate, but
+  an omnibus account gets the full 22% first, and the difference has to be claimed back later. Show the 22% on your screen.
+  The [launch plan](../prds/korean-stocks.md#the-shared-account-also-costs-clients-some-dividend-tax) has an example.
 
 ## 12. Error codes
 

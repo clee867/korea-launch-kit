@@ -183,7 +183,7 @@ def is_korean(symbol: Any) -> bool:
 
 
 def check_order(order: dict[str, Any], market: MarketData, at: datetime) -> Decision:
-    decision = _check(order, market, at)
+    decision = evaluate(order, market, at)
     if decision.status != "rejected" or any(issue.fix is None for issue in decision.issues):
         return decision
     fixed = dict(order)
@@ -191,16 +191,17 @@ def check_order(order: dict[str, Any], market: MarketData, at: datetime) -> Deci
         fixed |= issue.fix or {}
     if sizes := [int(i.fix["qty"]) for i in decision.issues if i.fix and "qty" in i.fix]:
         fixed["qty"] = str(min(sizes))  # more than one limit can apply
-    if _check(fixed, market, at).status == "rejected":
+    if evaluate(fixed, market, at).status == "rejected":
         return decision
     return replace(decision, suggested_order=fixed)
 
 
-def _check(order: dict[str, Any], market: MarketData, at: datetime) -> Decision:
+def evaluate(order: dict[str, Any], market: MarketData, at: datetime) -> Decision:
+    """Find every problem in an order. `check_order` adds the suggested fix."""
     symbol = str(order.get("symbol", ""))
     try:
         session = session_at(at)
-        target, release = _release(order, session, at)
+        target, release = release_time(order, session, at)
     except CalendarError as e:
         issue = Issue("CALENDAR_UNKNOWN", "symbol", f"{e}. Load a newer calendar.", "sessions")
         return Decision("rejected", symbol, "unknown", [issue])
@@ -256,7 +257,7 @@ def _check(order: dict[str, Any], market: MarketData, at: datetime) -> Decision:
     )
 
 
-def _release(order: dict[str, Any], session: Session, at: datetime) -> tuple[Session, datetime]:
+def release_time(order: dict[str, Any], session: Session, at: datetime) -> tuple[Session, datetime]:
     """The session this order will trade in, and when it can go to KRX."""
     extended = order.get("extended_hours") is True
     if session in DAY_SESSIONS or (extended and session is Session.AFTER_MARKET):
@@ -464,7 +465,7 @@ def _etf_issue(at: datetime) -> Issue:
     return Issue("ETF_NOT_SUPPORTED", "symbol", reason, "etfs")
 
 
-def _price_range(security: Security) -> tuple[int, int, str] | None:
+def price_range(security: Security) -> tuple[int, int, str] | None:
     """Today's lowest and highest price and where they come from. None when there is no limit."""
     if "LIQUIDATION" in security.risk_flags:
         return None
@@ -492,7 +493,7 @@ def _check_price(order: dict[str, Any], security: Security, range_known: bool) -
     fix = {"limit_price": str(better)} if side in ("buy", "sell") and better > 0 else None
 
     issues = []
-    if range_known and (allowed := _price_range(security)):
+    if range_known and (allowed := price_range(security)):
         low, high, basis = allowed
         if side == "buy" and price >= low:
             fix = {"limit_price": str(min(better, high))}

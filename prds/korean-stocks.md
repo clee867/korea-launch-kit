@@ -54,8 +54,8 @@ options](kospi-200-options.md).*
 
 *This is a rough estimate from public numbers. Alpaca has the real ones.*
 
-**The market exists.** At the pace of the first six months, clients of Interactive Brokers would trade about $80 billion
-of Korean stocks in a year.
+**The market exists.** The $45 billion above took clients of Interactive Brokers about six and a half months. At that pace,
+they would trade about $80 billion of Korean stocks in a year.
 
 **I count on only a small part of it,** from 1% to 10%. These are scenarios and not a forecast. I keep them low for two
 reasons:
@@ -98,14 +98,15 @@ The first choice is how to reach the exchange.
 | Go through another global broker that already offers Korea | Little to set up | A rival would see the orders and set the price | No |
 | **Go through a Korean broker, with one omnibus account** | No Korean licence is needed. The Korean broker checks the one that Alpaca holds at home, such as its record at FINRA | Alpaca depends on the Korean broker's systems | **Yes** |
 
-The Korean broker provides the account, but partners need more than that. I would build the two parts that only Alpaca
-can do well, and buy the rest.
+The Korean broker provides the account, but partners need more than that. I would build the parts that only Alpaca can
+do well, and buy the rest.
 
 | Part | What it does | Build or buy |
 |---|---|---|
 | Order rules and trading stops | Tells a partner's app which orders work for a stock, and checks every order that still arrives | **Build.** Every partner needs it. See the [order rules PRD](order-rules.md), with working code |
 | Reports on clients' trades | Compares Alpaca's records with the Korean broker's every day, then drafts the quarterly report | **Build.** Only Alpaca knows the clients. See the [client reports PRD](client-reports.md), with working code |
-| Account and money | Holds the shares and settles the trades in won | **Buy** from the Korean broker and a custodian bank |
+| Balances in won | Shows partners how much a client can spend on Korean stocks | **Build.** Alpaca already does this for its other global stocks, in euros, pounds, Hong Kong dollars and riyals. Its guide does not list won yet |
+| Account and money | Holds the shares, changes dollars into won and settles the trades | **Buy** from the Korean broker and a custodian bank |
 | Prices | Lets partners show KRX prices | **Buy.** This needs a licence for KRX's data |
 
 ## Who can use it at launch
@@ -145,6 +146,27 @@ that means the whole omnibus account even if only one client trades this way.
 **A second account for these clients would help.** It keeps a broken algorithm away from everyone else. It does not help
 after an unpaid buy, because that measure follows Alpaca to every account it has in Korea.
 
+## The shared account also costs clients some dividend tax
+
+Korea takes a tax from every dividend before the money leaves the country. For a foreign investor, it is 22%. Many
+countries have a tax treaty with Korea that lowers this. A small investor in Singapore, for example, should pay no more than
+15%.
+
+**An omnibus account cannot use the lower rate right away.** The [official
+guidelines](../docs/RULES.md#foreign-investors-in-korea) say that the full rate is taken first, because the account is in
+the foreign broker's name. The difference can be claimed back later from the Korean tax office.
+
+| On a dividend of 10,000 KRW (about $7.50) | A client in Singapore |
+|---|---|
+| Tax taken at first | 2,200 KRW |
+| Most that the treaty allows | 1,500 KRW |
+| What can be claimed back | 700 KRW |
+
+**I would launch with the full rate and say so clearly.** For most clients, the difference is small. KOSPI companies that
+paid a dividend for 2025 paid 2.63% of their share price on average. On $10,000 of Korean stocks, that is $263 a year, and
+the extra tax is about $18. But partners should show the 22% before the first purchase, because a client who finds out later
+will contact support. Claiming the difference back for all clients at once could be a later service.
+
 ## Launch steps
 
 A partner should come in only after the account, the prices, the order rules and the report all work. Steps 2, 3 and 4
@@ -167,6 +189,12 @@ mean a launch around April 2027.
 **What comes later:** Nextrade (see below), KRX's evening session (the After-Market), exchange-traded funds once Korean
 rules allow them in an omnibus account, and short selling through separate accounts.
 
+**Parts of a share are the feature that clients may ask for first.** One share of SK hynix costs about 1.2 million KRW (about
+$880), which is too much for many app users. Alpaca already offers parts of a share in Germany and has announced them for
+Hong Kong. Korea is harder, because its law treats a share as one piece. Korean brokers solve this with a trust that holds
+the share and issues certificates for its parts. I do not know whether an omnibus account could work the same way, so I
+would ask the Korean broker early.
+
 ### Start with KRX, then add Nextrade
 
 Korean stocks also trade on Nextrade, a newer venue that opened in March 2025. It is Korea's version of an alternative
@@ -187,11 +215,12 @@ This plan stands on two assumptions about demand. Neither is proven, so I would 
 
 | I assume | What I found | How to check |
 |---|---|---|
-| Foreign investors want to buy Korean stocks now | **For:** clients of Interactive Brokers traded about 60 trillion KRW in the first six months, and Samsung Securities says that they kept buying while foreign investors as a whole sold. **Against:** from January to November 2026, foreign investors as a whole sold about 260 trillion KRW (about $195 billion) more Korean stock than they bought | Ask five partners how many of their clients asked for Korean stocks in the last 90 days |
+| Foreign investors want to buy Korean stocks now | **For:** clients of Interactive Brokers traded about 60 trillion KRW in the first six and a half months, and Samsung Securities says that they kept buying while foreign investors as a whole sold. **Against:** from January to November 2026, foreign investors as a whole sold about 260 trillion KRW (about $195 billion) more Korean stock than they bought | Ask five partners how many of their clients asked for Korean stocks in the last 90 days |
 | Alpaca's partners want it soon | Nothing public | Ask the same five partners whether they would switch it on, and what would stop them |
 
-**The answers would set the pace.** If partners want Korea later rather than now, I would move the build back and keep the
-talks with the Korean brokers going.
+**The answers would set the pace.** If at least three of the five would switch Korea on within six months, I would start the
+build. If fewer would, I would move it back and keep the talks with the Korean brokers going. The number three is my
+suggestion. It is enough to show that the first partner is not an exception.
 
 ## How to tell if it works
 

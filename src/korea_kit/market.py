@@ -6,12 +6,11 @@ Every rule here has an entry in docs/RULES.md with its public source.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
-from enum import StrEnum
-from zoneinfo import ZoneInfo
+from enum import Enum
 
-KST = ZoneInfo("Asia/Seoul")
+KST = timezone(timedelta(hours=9), "KST")  # Korea has no summer time
 
 # (price is below, tick size) in KRW. In force since 2023-01-25. Stocks only: ETFs differ.
 TICK_BANDS: tuple[tuple[int | None, int], ...] = (
@@ -140,7 +139,7 @@ def settlement_date(trade_date: date) -> date:
 # --- Sessions -------------------------------------------------------------------------------
 
 
-class Session(StrEnum):
+class Session(str, Enum):
     CLOSED = "closed"
     OPENING_AUCTION = "opening_auction"
     REGULAR = "regular"

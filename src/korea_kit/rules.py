@@ -20,9 +20,9 @@ from .orders import (
     Decision,
     MarketData,
     RiskWarning,
-    _check,
-    _price_range,
-    _release,
+    evaluate,
+    price_range,
+    release_time,
 )
 
 
@@ -79,19 +79,19 @@ def order_rules(symbol: str, market: MarketData, at: datetime) -> OrderRules:
         "limit_price": str(round_to_tick(security.base_price, up=True)),
         "time_in_force": "day",
     }
-    buy = _check(order | {"side": "buy", "risk_confirmed": True}, market, at)
-    sell = _check(order | {"side": "sell"}, market, at)
+    buy = evaluate(order | {"side": "buy", "risk_confirmed": True}, market, at)
+    sell = evaluate(order | {"side": "sell"}, market, at)
 
     def works(**changes: Any) -> bool:
         """Whether a variant of that order meets no problem the plain one does not have."""
-        return len(_check(order | {"side": "sell"} | changes, market, at).issues) == len(
+        return len(evaluate(order | {"side": "sell"} | changes, market, at).issues) == len(
             sell.issues
         )
 
-    _, release = _release(order, session_at(at), at)
+    _, release = release_time(order, session_at(at), at)
     same_day = release.astimezone(KST).date() == at.astimezone(KST).date()
     is_etf = security.kind == "ETF"  # ETFs have their own price steps, not covered here
-    allowed = _price_range(security) if same_day and not is_etf else None
+    allowed = price_range(security) if same_day and not is_etf else None
     low, high = (allowed[0], allowed[1]) if allowed else (None, None)
     shares = security.listed_shares if same_day else None
 

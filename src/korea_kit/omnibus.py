@@ -314,7 +314,8 @@ def report_rows(
             t.price,
             t.qty * t.price,
         )
-        rows.append(dict(zip(REPORT_COLUMNS, values, strict=True)))
+        assert len(values) == len(REPORT_COLUMNS)
+        rows.append(dict(zip(REPORT_COLUMNS, values)))
     return rows
 
 

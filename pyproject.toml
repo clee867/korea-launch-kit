@@ -7,7 +7,7 @@ name = "korea-launch-kit"
 version = "0.1.0"
 description = "Pre-trade checks and omnibus-account reporting for adding Korean stocks to a US-style trading API"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.9"
 license = { text = "MIT" }
 dependencies = []
 

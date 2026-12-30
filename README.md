@@ -1,19 +1,41 @@
 # korea-launch-kit
 
-**This repository shows how a global brokerage platform could add Korean stocks. It has two working tools, and a short
-product requirements document (PRD) behind each of them.** Alpaca is the worked example, because it [plans to add Korean
-stocks](https://alpaca.markets/blog/alpaca-launches-uk-stocks-and-ucits-etfs/) in the coming months.
+**A launch plan for Korean stocks on a global brokerage platform, with two working tools behind it.** Alpaca is the worked
+example, because it [plans to add Korean stocks](https://alpaca.markets/blog/alpaca-launches-uk-stocks-and-ucits-etfs/) in
+the coming months. I am a Stanford MBA student with more than eight years of experience in Korea's capital markets.
+
+## The plan in one minute
+
+- **How to get in:** through a Korean broker, with one omnibus account. That is one account in Alpaca's name that all foreign
+  clients share. Alpaca needs no Korean licence, and clients stay in the app they already use.
+- **Where to start:** one partner, large stocks, limit orders for the day, and regular hours only. Webull needed nine months
+  from its agreement to its launch. The same pace would mean around April 2027.
+- **What to build:** the [order rules](prds/order-rules.md) and the [reports on clients' trades](prds/client-reports.md).
+  Every partner needs the first, and only Alpaca knows the clients for the second. Custody and prices can be bought.
+- **What is easy to miss:** the account is shared, and so is the trouble. As I read the Korean rules, one client who does not
+  pay for a trade, or whose algorithm goes wrong, can slow or stop [everyone else in the
+  account](prds/korean-stocks.md#one-account-shared-trouble).
+- **What it could earn:** from $160,000 to $3.2 million a year in trading fees, if Alpaca's clients trade 1% to 10% as much
+  as those of Interactive Brokers. This is a [rough estimate](prds/korean-stocks.md#what-it-could-earn) from public numbers.
+- **What I do not know:** whether partners want Korea now. I would [ask five of
+  them](prds/korean-stocks.md#what-i-do-not-know-yet) before the build starts.
+
+The [full plan](prds/korean-stocks.md) takes about 15 minutes to read.
+
+## The two tools
 
 Korean stocks trade under rules that an app built for US stocks does not know. A stock can move only ±30% a day, prices
-move in fixed steps, and some companies limit how much foreigners may own. Foreign clients also share one account at a
-Korean broker, and Korea wants a report on what each of them traded. Each tool handles one side of this:
+move in fixed steps, and some companies limit how much foreigners may own. Korea also wants a report on what each foreign
+client traded. Each tool handles one side of this:
 
-1. **The order checker** works before and during an order. First it tells a partner's app which prices, sizes and kinds of
-   order work for a Korean stock, so that the client can enter only those. Then it checks every order that arrives. If
-   something is wrong, it says what, and what would work instead.
-2. **The omnibus reconciler** works after the trade. "Omnibus" is the name for the one account that all foreign clients
-   share. The tool compares Alpaca's client records with the trades in that account, finds the trade behind any difference,
-   and drafts the report that Korea requires every quarter.
+1. **The order checker** ([PRD](prds/order-rules.md)) works before and during an order. First it tells a partner's app which
+   prices, sizes and kinds of order work for a Korean stock, so that the client can enter only those. Then it checks every
+   order that arrives. If something is wrong, it says what, and what would work instead.
+2. **The omnibus reconciler** ([PRD](prds/client-reports.md)) works after the trade. It compares Alpaca's client records with
+   the trades in the shared account, finds the trade behind any difference, and drafts the report that Korea requires every
+   quarter.
+
+A PRD, a product requirements document, says what to build, for whom and why.
 
 ![Three panels. First, the rules Alpaca would send for Samsung Electronics. Second, a partner's order screen that
 offers only valid prices and sizes. Third, the same screen when the whole market stops, with the reason and the
@@ -30,7 +52,8 @@ cd korea-launch-kit
 ./demo.sh
 ```
 
-Needs Python 3.11 or later. The demo needs no installation, no keys and no network.
+Needs Python 3.9 or later. The demo needs no installation, no keys and no network. On Windows, use `set PYTHONPATH=src` and
+then `python -m korea_kit demo`.
 
 ## What to read
 
@@ -40,20 +63,13 @@ exchange, the shared account and the rules in plain words, and compares each wit
 | If you have | Read |
 |---|---|
 | 3 minutes | [One partner adds Samsung Electronics](prds/order-rules.md#example-one-partner-adds-samsung-electronics), the story behind the picture above |
-| 10 minutes | The [launch plan for Korean stocks](prds/korean-stocks.md): why, for whom, what it could earn, what to build or buy, and in what order |
+| 15 minutes | The [launch plan for Korean stocks](prds/korean-stocks.md): why, for whom, what it could earn, what to build or buy, and in what order |
 | An app to connect | The [draft guide for developers](docs/KOREA_MARKET_GUIDE.md), written as Alpaca's own page on Korea could look |
-| A partnership to plan | The [Korea plan](docs/KOREA_PLAN.md), an overview of all three Korean businesses |
-
-The two tools solve two problems, and each has its own PRD:
-
-| Problem | PRD | Command |
-|---|---|---|
-| Partners cannot see which orders work in Korea | [Order rules](prds/order-rules.md) | `rules` and `check` |
-| Korea requires a report on every foreign client's trades | [Client reports](prds/client-reports.md) | `reconcile` |
 
 **Korean stocks are only one part of the picture.** Since July 2026, Alpaca has announced first agreements with four
 Korean companies. They also cover [Korean index options for foreigners](prds/kospi-200-options.md) and [US stocks for
-Koreans](prds/us-stocks-for-korea.md). Each of these has a PRD here, but no code yet.
+Koreans](prds/us-stocks-for-korea.md). Each has a PRD here, but no code. The [Korea plan](docs/KOREA_PLAN.md) puts all three
+side by side.
 
 Every fact has a source in [docs/RULES.md](docs/RULES.md). Each PRD also says what I have not confirmed and how I would
 check it.

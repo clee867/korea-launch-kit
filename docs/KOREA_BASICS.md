@@ -137,6 +137,8 @@ few rules apply only to them.
 - **Settlement takes two trading days.** US stocks settle after one.
 - **Payment is in won,** so someone has to change each client's dollars into won before settlement.
 - **A sale is taxed.** In 2026 the tax is 0.20% of the amount sold. A buy has no such tax.
+- **A dividend is taxed before it is paid.** For foreign investors, the rate is 22%, or less under a tax treaty. In an
+  omnibus account, the full 22% is taken first, and the difference has to be claimed back.
 - **The Korean day is the American evening and night.** Regular trading runs from 09:00 to 15:30 in Seoul. In the US, it
   starts on the day before, so Monday's trading in Seoul begins on Sunday. Korea has no summer time, so the US hours
   depend on the season:

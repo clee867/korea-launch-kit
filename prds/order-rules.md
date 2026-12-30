@@ -111,6 +111,24 @@ This works well enough in the US, where a price step is almost always one cent. 
 
 The account has no stocks from outside the US, so I could not see how Alpaca answers a wrong order for Hong Kong.
 
+## Would it be used again in the next market?
+
+This work would pay off faster if it also served other markets. So I checked the design against two large Asian markets,
+Japan and Taiwan. Alpaca has not announced either of them. They are only a test of whether the design is too Korean.
+
+| Rule | Korea | Japan | Taiwan | Field in the answer |
+|---|---|---|---|---|
+| Smallest number of shares | 1 | 100 | 1,000. Smaller orders are possible, under rules of their own | `lot_size` |
+| Price step | Seven steps that depend on the price | Depends on the price, and is smaller for large companies | Six steps that depend on the price | `price_steps` |
+| How far a price can move in a day | 30% | A fixed number of yen that depends on the price, such as 500 yen for a stock at 2,000 yen | 10% | `price_low`, `price_high` |
+
+**The same fields would work in all three markets, and mostly the numbers change.** A partner that builds its order screen
+for Korea could use it for Japan or Taiwan with few changes, because the screen reads the rules and does not contain them.
+That is one more reason to send the rules as data and not only describe them in a guide.
+
+**Other parts would have to be done again for each market,** such as the warning labels and the rules for the omnibus account.
+I would keep them in a separate part of the code, so that the next market does not have to carry Korea's version.
+
 ## Options I considered
 
 There were two choices to make: how to prevent wrong orders, and what to do when one still arrives.
