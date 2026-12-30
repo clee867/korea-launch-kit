@@ -31,7 +31,7 @@ Kong, can be used again. Three parts need new work, because Korea differs from t
 brings extra Korean rules, so it can follow once the basics work.
 
 **The choice of stocks can be wide from the first day.** Two brokers that already offer Korea, Interactive Brokers and
-Futu, each opened with more than 2,700 Korean securities, which is about the whole market. The [order
+Futu, each announced more than 2,700 Korean securities at the start, which is about the whole market. The [order
 rules](2-order-rules.md) already cover stocks that carry a warning or limit foreign ownership, so small companies do not
 have to wait.
 
@@ -54,9 +54,9 @@ options](5-kospi-200-options.md).*
   Securities.
 - **It gives partners a reason to stay.** These brokers offer Korea to their own clients. Alpaca can reach more than 300
   partners in over 60 countries, and a partner that gets US, European and Asian stocks through one connection has less
-  reason to add a second provider. Webull shows that a firm may not wait: its logo is on Alpaca's [Broker API
-  page](https://alpaca.markets/broker-api), and it signed with a Korean broker itself. This is my own reading, not a
-  statement by Alpaca.
+  reason to add a second provider. Webull shows that a firm may not wait: its logo is on Alpaca's [home
+  page](https://alpaca.markets/), and it signed with a Korean broker itself. This is my own reading, not a statement by
+  Alpaca.
 
 ## What it could earn
 

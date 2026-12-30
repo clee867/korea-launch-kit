@@ -15,13 +15,13 @@ investors own a lot of US stocks, about $197 billion in September 2026. They tra
 passes the orders to a US broker, because it usually has no direct access to US exchanges.
 
 This chain broke in October 2025. One US broker had an outage. At least five Korean brokers were hit at once and could
-not process some of their orders. Since then, Korea's financial regulator has pushed Korean brokers to spread their
-orders over more than one US broker. That is an opening for Alpaca.
+not process some of their orders. Having other US brokers helped them recover. Since then, Korea's financial regulator
+has pushed Korean brokers not to rely on a single US broker. That is an opening for Alpaca.
 
-**My recommendation is to become the second US broker for mid-sized Korean firms, and to sell only the execution of
-orders.** Alpaca's full platform, where it also holds the clients' accounts and shares, does not fit, because Korean rules
-send those shares to a different place. The first customer could be Daishin Securities, which signed a memorandum with
-Alpaca in July 2026.
+**My recommendation is to become a second US broker that mid-sized Korean firms use every day, and to sell only the
+execution of orders.** Alpaca's full platform, where it also holds the clients' accounts and shares, does not fit,
+because Korean rules send those shares to a different place. The first customer could be Daishin Securities, which
+signed a memorandum with Alpaca in July 2026.
 
 **One thing has to be right.** A second broker is useful only if it does not fail together with the first. Two US brokers can
 look separate and still send their orders to the same trading venue. So Alpaca has to show a Korean broker where each order
@@ -33,8 +33,9 @@ On October 8, 2025, the US market had just opened. It was late evening in Korea,
 stocks. Then DriveWealth, a US broker that serves many foreign firms, had an outage. At least five Korean brokers were
 hit at once, Daishin among them. They could not process some of their orders, and some clients could not even cancel.
 
-The firms that also worked with another US broker moved their orders there within about ten minutes. So having a backup
-helped.
+According to news reports, all of these firms had other US brokers too, and that helped. One report says that trading
+was back to normal within 10 minutes. Another says that most firms had recovered about half an hour after the outage
+began.
 
 But a backup on paper is not enough. In August 2026, the Financial Supervisory Service (FSS), the Korean regulator that
 inspects brokers, found a firm that had several US brokers and still sent about 99% of its orders to one of them. If
@@ -48,10 +49,11 @@ that one had gone down, almost nothing would have been left.
 - **US exchanges now trade during the Korean day.** On December 6, 2026, Nasdaq, NYSE Arca and three other exchanges
   started overnight trading. In winter, those hours are 11:00 to 18:00 in Seoul. Before that, only alternative trading
   systems (ATSs), which are private trading venues, were open at that time.
-- **There is a first customer to talk to.** Daishin was hit by the outage, and its memorandum with Alpaca covers US
-  stocks for Koreans as well as Korean stocks for foreigners. A second one may follow. On December 29, 2026, Alpaca and
-  Dunamu, which runs the Korean crypto exchange Upbit, agreed to explore US stock trading for Koreans. The announcement
-  does not say which Korean broker would pass on the orders.
+- **There is a first customer to talk to.** Daishin was hit by the outage. Its memorandum with Alpaca is mainly about
+  Korean stocks for foreigners, but Daishin says that it also wants to work with Alpaca on US stocks for Koreans. A
+  second customer may follow. On December 29, 2026, Alpaca and Dunamu, which runs the Korean crypto exchange Upbit,
+  agreed to explore US stock trading for Koreans. The announcement does not say which Korean broker would pass on the
+  orders.
 
 ## Who has to say yes
 
@@ -111,7 +113,7 @@ has to help reverse them.
 | # | Requirement | Done when |
 |---|---|---|
 | 1 | **Take orders straight from the Korean broker's own system,** by FIX (the standard message format between brokers) or by API, in whole shares and in all US sessions | The Korean broker can send, change and cancel orders with no work by hand |
-| 2 | **Take over quickly** when the broker's other route fails | In a drill, live orders move to Alpaca in less than the ten minutes that it took in October 2025 |
+| 2 | **Take over quickly** when the broker's other route fails | In a drill, live orders move to Alpaca in less than 10 minutes, the shortest recovery time reported for October 2025 |
 | 3 | **Name the venue for every filled order:** the firm that handled it, and the exchange or ATS where it was filled | The monthly report shows the share of each venue, with the hour from 10:00 to 11:00 on its own line |
 | 4 | **Settle through KSD's custodian every day,** and send a file with all trades | Every trade is confirmed by 21:00 in New York on the day of the trade |
 | 5 | **Reverse many trades at once.** Alpaca already sends a message when a single trade is cancelled or corrected (`trade_bust` and `trade_correct`). This builds on it | A drill reverses 10,000 trades before the US market opens |
@@ -164,9 +166,10 @@ The steps go from the one that could end the project to the one that brings reve
 
 ## What I have not confirmed
 
-- **Which US brokers Daishin uses today.** It may already have a second one. In that case, Alpaca would have to replace it.
+- **Which US brokers Daishin uses today.** A news report says that it had more than one in October 2025. So Alpaca would
+  probably have to win orders from a broker that Daishin already uses.
 - **Whether KSD's custodian and Alpaca can settle with each other today.**
-- **Whether Alpaca can share where each order was filled.** Its guide says that partners cannot choose a venue at night, and
-  that they usually see only the firm that handled the order.
-- **How Alpaca settles for SBI Securities in Japan.** This is the closest example of the same service, but the announcement
-  does not explain it.
+- **Whether Alpaca can share where each order was filled.** Its guide says that partners cannot choose a venue at night,
+  and that they usually see only the firm that handled the order.
+- **How Alpaca settles for SBI Securities in Japan.** This is the closest example of the same service, but the
+  announcement does not explain it.

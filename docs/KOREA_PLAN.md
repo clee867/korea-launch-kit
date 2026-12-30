@@ -16,10 +16,10 @@ a different part of Alpaca's platform and meets a different obstacle in Korea. T
 |---|---|---|---|
 | **Who trades** | Investors outside Korea, in the apps of Alpaca's partners | The same investors | Investors in Korea, through a Korean broker |
 | **What Alpaca does** | Sends their orders to a Korean broker | Sends their orders to a Korean futures broker | Fills the Korean broker's orders in the US |
-| **Korean companies so far** | Eugene Investment & Securities, Daishin Securities | Eugene Investment & Futures | Daishin Securities, Dunamu. Eugene is considering it |
+| **Korean companies so far** | Eugene Investment & Securities, Daishin Securities | Eugene Investment & Futures | Dunamu. Daishin Securities plans it, and Eugene is considering it |
 | **What Alpaca can reuse** | Its setup for other non-US stocks, such as Hong Kong | Its options on US indexes | Its trading in the US, by day and by night |
 | **Hardest Korean rule** | Every client's trades have to be reported after each quarter | Not everyone may trade, and each client's position has a limit | The shares have to go to a custodian that Korea's depository chooses |
-| **Where I would start** | Limit orders during regular hours | Buying only, for clients outside the US | Becoming a second US broker for Korean firms |
+| **Where I would start** | Limit orders during regular hours | Buying only, for clients outside the US | Becoming a second US broker that Korean firms use every day |
 | **More in this repository** | [Launch plan](../prds/1-korean-stocks.md), two PRDs with working tools, and a [guide for developers](KOREA_MARKET_GUIDE.md) | [Options PRD](../prds/5-kospi-200-options.md) | [US stocks PRD](../prds/4-us-stocks-for-korea.md) |
 
 The picture shows how orders and shares would move. In businesses 1 and 2, orders travel from abroad into Korea. In
@@ -88,8 +88,9 @@ test it before building. The details are in the [options PRD](../prds/5-kospi-20
 
 Korean investors held about $197 billion of US stocks in September 2026. Their Korean brokers pass the orders to US
 brokers. In October 2025, one of those US brokers had an outage. At least five Korean firms were hit at once and could
-not process some of their orders. Since then, Korean brokers have needed a second US broker that really works when the
-first one does not.
+not process some of their orders. They had other US brokers too, and that helped them recover. But in August 2026, the
+regulator found a firm that had several US brokers and still sent about 99% of its orders to one of them. So Korean
+firms need a second US broker that they really use, and not only one on paper.
 
 The newest agreement belongs here. Alpaca and Dunamu will explore the trading and clearing of US stocks for Koreans. The
 announcement does not say which Korean broker would take part, so I plan with Daishin first.
@@ -97,7 +98,7 @@ announcement does not say which Korean broker would take part, so I plan with Da
 | Alpaca already has | Korea adds | How I would deal with it |
 |---|---|---|
 | Trading in the US for other brokers, and an account for institutions in which shares are delivered against payment (DVP) | The shares have to go to a custodian that Korea's depository chooses | Sell only the execution of orders, and not the full platform |
-| Trading around the clock on weekdays, with five US exchanges now open at night | Korean brokers must use at least two routes, and the regulator checks how they split their orders between them | Show where each order was filled, so that the broker can prove that its routes are separate |
+| Trading around the clock on weekdays, with five US exchanges now open at night | To offer US trading during the Korean day, a Korean broker needs at least two routes. The regulator also checks how firms split their orders between their US brokers | Show where each order was filled, so that the broker can prove that its routes are separate |
 | A message for every US trade that is cancelled or corrected | In August 2024, about 630 billion KRW (about $470 million) of Korean orders were cancelled in one day | Reverse many trades at once, before the US market opens |
 
 **The riskiest assumption is settlement.** I do not know whether Alpaca can deliver shares to that custodian today, so I would

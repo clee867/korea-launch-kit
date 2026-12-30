@@ -315,21 +315,23 @@ A sell never needs a confirmation, because a client must always be able to get o
 
 ## 11. Costs, settlement and dividends
 
-- **Fees.** The Korean broker charges a commission on every trade, for buys and for sells. Each broker sets its own rate, so
-  the rate for Alpaca depends on the contract between the two companies. It is not known yet. Two smaller costs come on
-  top: KRX's own fee, about 0.002% of the trade, and the cost of changing dollars into won. As with Alpaca's other global
-  stocks, the final rates would be in your fee schedule, and the buying power for a buy would include an estimate.
-- **Tax.** Korea taxes every sale of a stock, at 0.20% of the amount in 2026. A client who sells 10 shares at 183,700 KRW
-  pays 3,674 KRW (about $2.75) in tax. Buys have no such tax.
+- **Fees.** The Korean broker charges a commission on every trade, for buys and for sells. Each broker sets its own
+  rate, so the rate for Alpaca depends on the contract between the two companies. It is not known yet. Two smaller costs
+  come on top: KRX's own fee, which was 0.0023% of a trade in 2025, and the cost of changing dollars into won. As with
+  Alpaca's other global stocks, the final rates would be in your fee schedule, and the buying power for a buy would
+  include an estimate.
+- **Tax.** Korea taxes every sale of a stock, at 0.20% of the amount in 2026. A client who sells 10 shares at 183,700
+  KRW pays 3,674 KRW (about $2.75) in tax. Buys have no such tax.
 - **Settlement.** Shares and money change hands two Korean trading days after the trade, one day later than in the US.
-  Holidays add to this. A trade on December 29, 2026 settles on January 4, 2027, because the market is closed on December 31
-  and January 1.
-- **Dividends.** To receive a dividend, a client has to buy the stock at least two trading days before the record date, the
-  day on which the company checks who its shareholders are. The ex-date, the first day on which a buyer no longer gets the
-  dividend, is therefore one trading day before the record date. In the US, the two dates are the same day.
-- **Tax on dividends.** Korea takes 22% before the dividend is paid out. A tax treaty may give your client a lower rate, but
-  an omnibus account gets the full 22% first, and the difference has to be claimed back later. Show the 22% on your screen.
-  The [launch plan](../prds/1-korean-stocks.md#the-shared-account-also-costs-clients-some-dividend-tax) has an example.
+  Holidays add to this. A trade on December 29, 2026 settles on January 4, 2027, because the market is closed on
+  December 31 and January 1.
+- **Dividends.** To receive a dividend, a client has to buy the stock at least two trading days before the record date,
+  the day on which the company checks who its shareholders are. The ex-date, the first day on which a buyer no longer
+  gets the dividend, is therefore one trading day before the record date. In the US, the two dates are the same day.
+- **Tax on dividends.** Korea takes 22% before the dividend is paid out. A tax treaty may give your client a lower rate,
+  but an omnibus account gets the full 22% first, and the difference has to be claimed back later. Show the 22% on your
+  screen. The [launch plan](../prds/1-korean-stocks.md#the-shared-account-also-costs-clients-some-dividend-tax) has an
+  example.
 
 ## 12. Error codes
 
